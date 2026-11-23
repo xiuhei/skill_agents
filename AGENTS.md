@@ -6,7 +6,6 @@
 - **Keep the system current**: Document only the active design, architecture, interfaces, and usage. When an approach changes, update affected content and remove obsolete code, configuration, comments, and documentation. Do not retain historical approaches, comparisons, or compatibility burdens.
 - **Make minimal changes**: Perform only necessary changes and validation. Avoid overengineering, excessive defensive code, and overtesting. Obtain explicit user approval before handling or testing extremely unlikely edge cases or concurrency issues.
 - **Review before executing**: Check assumptions and proposed approaches, then choose an appropriate implementation path rather than blindly following potentially flawed instructions.
-- **Commit at milestones**: Make Git commits at key milestones.
 
 ## Logging
 
