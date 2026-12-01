@@ -1,309 +1,373 @@
 ---
 name: ui-design
-description: Use when designing, implementing, refactoring, or reviewing web, desktop, tablet, and mobile UIs. Enforce a restrained black-white-gray visual style, consistent icons (never use Emoji as UI icons), minimal and authentic UI copy, separation of requirements from visible content, and desktop 12×12 / tablet 9×9 / mobile 4×12 grids. Covers component reuse, design tokens, interaction, responsiveness, accessibility, and pre-delivery review.
+description: Use when designing, implementing, refactoring, or reviewing web, desktop, tablet, and mobile UIs. Enforces a modular grid (4/8/12/24 columns by container width, every element in a rectangle of whole modules, nested sub-grids, no default overflow), minimal and authentic UI copy kept separate from requirements, consistent icons (never Emoji as UI icons), and a restrained black-white-gray palette. Covers tokens, typography, components, interaction, responsiveness, accessibility, and pre-delivery review.
 ---
 
 # UI Design
 
-## 0. Constraints
+## 0. Scope and Priority
 
-This Skill applies to creating UIs from scratch, modifying existing UIs, implementing designs, and reviewing screenshots or code. By default, deliver product interfaces that are **clean, professional, credible, and useful**. Explicit user branding requirements and established product guidelines take precedence; any deviation must have a genuine business rationale.
+This Skill applies to creating UIs, modifying existing UIs, implementing designs, and reviewing screenshots or code. Deliver product interfaces that are **clean, professional, credible, and useful**.
 
-**Four mandatory gates before delivery:**
+**Priority when rules conflict:**
 
-1. **Icon gate:** In AI-designed interfaces, never use Emoji, colorful emoticons, or Emoji fonts as icons for buttons, menus, navigation, feature cards, notifications, or other UI elements. Use the project's existing SVG/icon components; if none exist, adopt one established, stylistically consistent icon set. Preserve Emoji in actual user input, chat messages, usernames, and content explicitly requested for display.
-2. **Color gate:** Default to neutral black, white, and gray tones (usually near-black and off-white, avoiding large areas of absolute black or white). Do not arbitrarily add purple, blue-purple gradients, fluorescent colors, colored cards, rainbow backgrounds, colored icons, or decorative “tech” effects. Use brand colors only when explicitly requested or required by existing guidelines. Semantic error/success/warning colors may be used sparingly, never as decoration.
-3. **Copy gate:** Every piece of **visible text** must serve a clear product purpose: identifying location, explaining data, supporting an action, communicating status, or conveying necessary business content. Do not fill interfaces with design commentary, implementation ideas, restated requirements, prompts, decorative subtitles, meaningless labels, fabricated statistics, placeholder marketing copy, or debug information.
-4. **Layout gate:** Use three baseline grids: desktop `12×12`, tablet `9×9`, and mobile `4×12`. Some grid dimensions can be adjusted, generally using 4, 6, 8, 9, or 12. Columns govern horizontal layout; rows serve only as logical divisions of the initial viewport or workspace. Scrolling content grows naturally.
+1. Accessibility and essential business feedback (errors, risks, required states). Never traded for aesthetics or brevity.
+2. Explicit user requirements.
+3. The existing project's design system: grid, tokens, components, icons, brand.
+4. The defaults in this Skill.
 
----
+Any deviation from this Skill needs a genuine business reason, not taste.
 
-## 1. Workflow: Inherit, Design, Review
+**Four hard gates. Every delivery passes all of them:**
 
-1. **Inspect the project.** Identify the tech stack, current screens, real business data, navigation, existing tokens, icon and component libraries, fonts, themes, and interaction conventions. Prefer stable existing project standards.
-2. **Reuse mature solutions.** Prefer existing components; when needed, use established platform-appropriate component/icon systems such as Radix, shadcn/ui, Ant Design, Fluent, Material, or native Apple components. Do not reimplement accessible menus, focus traps, dialogs, or selectors.
-3. **Separate requirements from UI copy.** Classify user instructions into `functional requirements`, `visual rules`, `interaction constraints`, `explicitly requested visible text`, and `real business data`. The first three guide implementation only and must not be directly rendered. Do not add explanatory copy that the user did not request.
-4. **Define the content inventory first.** Identify the navigation labels, field labels, buttons, states, and essential business text actually needed on the screen. List primary actions and error/empty states. Identify explanatory paragraphs and empty cards that can be removed.
-5. **Choose the visual language and grid.** Default to neutral grayscale; select one of the three grids based on workspace width, establish minimal tokens and a consistent icon family, and then implement components.
-6. **Implement complete interactions.** Handle business states, keyboard/touch operation, error recovery, resizing, scrolling, responsiveness, and dark mode when enabled.
-7. **Review before delivery.** Inspect the rendered interface and visible copy. Fix Emoji icons, inappropriate colors, prompt leakage, unnecessary text, and layout problems first. When possible, run the application and review screenshots or actual interactions. Report verification results accurately.
-
-> Design reasoning, grid explanations, color rationale, and component recommendations belong in the AI response, design documentation, or development comments; by default, they must not appear in the product UI.
+1. **Grid gate:** Every screen is laid out on a modular grid (§2). Every region and component occupies a rectangle of whole modules; nothing overflows its field except the exceptions in §2.4.
+2. **Copy gate:** Every visible string serves a product purpose: orientation, data, action, status, or required business content. Requirements, prompts, design commentary, filler, fabricated data, and debug text never appear in the UI (§3).
+3. **Icon gate:** Never use Emoji, emoji-style glyphs, or Unicode dingbats (`✓ ✕ ★ ➜`) as UI icons. Use the project's icon set or one established library. Emoji in real user content is preserved (§4.2).
+4. **Color gate:** Neutral grayscale by default. Brand colors only when required by the user or project guidelines; semantic colors only for real status, never decoration (§4.1).
 
 ---
 
-## 2. Strict Visual Rules: Clean Grayscale Interfaces
+## 1. Workflow
 
-### 2.1 Default Color Palette
+1. **Inspect the project.** Identify the tech stack, existing screens, real data, navigation, layout system, tokens, component and icon libraries, fonts, themes, and interaction conventions. Stable existing standards override this Skill's defaults.
+2. **Sort the request.** Split instructions into `functional requirements`, `visual rules`, `interaction constraints`, `explicitly requested visible text`, and `real business data`. Only the last two may be rendered.
+3. **Build the content inventory** (internal, never on the page): `page name → navigation → fields → actions → states (loading, empty, error, success) → essential help`. Any text outside this inventory and real data needs a clear reason or is removed.
+4. **Plan the grid** (§2.6): choose `m×n` from the container size, map top-level fields, then assign components to fields.
+5. **Implement** with existing components or an established platform system (Radix, shadcn/ui, Ant Design, Fluent, Material, native Apple components). Do not reimplement accessible menus, dialogs, focus traps, or selectors. Cover every state, keyboard and touch input, resizing, scrolling, and dark mode when enabled.
+6. **Review** the rendered result against §7 and report verification results accurately.
 
-Use the following starter values only when a project has no existing theme and the user has not specified brand colors. Use semantic tokens rather than scattering raw color values throughout components.
+> Design reasoning, the grid plan, color rationale, and component choices belong in the response or design documentation, never in the product UI.
 
-| Semantic token | Light default | Dark default |
+---
+
+## 2. Modular Grid
+
+Every screen is built on a **modular grid**: the layout area is divided into `m` columns × `n` rows separated by gutters. One cell is a **module**, the smallest layout unit. All layout regions, components, and control groups are placed on whole modules.
+
+### 2.1 Anatomy
+
+| Term | Definition |
+| --- | --- |
+| Layout area | Container size minus outer margins and safe areas |
+| Module | One column × one row; the smallest layout unit |
+| Gutter | Fixed gap between columns and between rows; never holds content |
+| Field | A rectangle of `a×b` whole modules, including the gutters inside it. Every region and component occupies exactly one field |
+| Row unit | Minimum module height, a multiple of 8 |
+
+### 2.2 Choosing m and n
+
+Columns are chosen from the **available container width**, not the device type:
+
+| Container width | Columns `m` | Outer margin | Gutter (dense) |
+| --- | --- | --- | --- |
+| < 600 | 4 | 16 | 16 (12) |
+| 600–839 | 8 | 24 | 24 (16) |
+| ≥ 840 | 12 | 32 | 24 (16) |
+| ≥ 840, data-dense (dashboards, admin tables, editors) | 24 | 24 | 16 |
+
+- Use only 4, 8, 12, or 24 columns. They split evenly into halves and quarters (12 and 24 also into thirds and sixths), so fields nest and remap cleanly across breakpoints. Choose the smallest count that expresses every split the screen needs; 12 is the default for wide containers, not a requirement.
+- On very wide containers, cap the layout area (typically 1200–1440) and let margins absorb the rest. Workspace apps may instead give extra width to the primary flexible region. Do not stretch modules indefinitely.
+- **Row unit:** 48 or 56 by default, 40 in dense desktop UIs. On touch devices keep it ≥ 48 so a one-row field always fits a minimum touch target. Row gap equals the column gutter, or 8 in dense UIs.
+- **Fixed-frame screens** (single-viewport apps, desktop windows, dashboards, kiosks, TV): `n = floor((available height + gap) / (row unit + gap))`; rows share the height evenly. This typically yields about 12 rows on common desktop and phone viewports.
+- **Scrolling screens:** `n` is unbounded; rows repeat at the row unit.
+- **Existing projects:** If the project already uses a consistent grid (such as Bootstrap 12 or Ant Design 24 columns), keep it and apply the field, nesting, and overflow rules on top. Do not re-grid an existing product unless asked.
+
+### 2.3 Placement Rules
+
+1. **Rectangles on grid lines.** Every field's edges sit on column and row lines. No partial modules and no L-shapes; compose irregular areas from several rectangles.
+2. **Top-down.** First divide the screen into top-level fields (navigation, sidebar, main, inspector, footer), then place components within each field.
+3. **Nesting.** A field may contain a sub-grid. Prefer inheriting the parent's column lines (CSS `subgrid` or equivalent); otherwise divide the field into equal sub-modules whose count evenly divides its span. Sub-gutters are ≤ the parent gutter. Keep at most two nested levels below the page grid; deeper content uses Flex/Stack with spacing tokens.
+4. **Panes.** Resizable or fixed-width panes (sidebars, split views, inspectors) sit on page-grid lines at their default size. Each pane is its own container and derives its internal grid from its own width.
+5. **Content inside a field** is inset by padding from the spacing scale and given an explicit alignment (start, center, end, or stretch). Controls use standard heights (32 dense, 40 default, 48 touch) that fit within one row unit and are centered vertically in their field. Sibling items of the same type share field size and alignment.
+6. **Flow content** (long text, lists, tables, chat, feeds) gets a column span and grows with its content; the next field starts on the next row line. In fixed-frame screens, flow content that exceeds its field scrolls inside the field.
+7. **Leave fields empty** rather than filling them with decorative cards, extra headings, or text. The grid organizes existing information; it never creates content.
+
+### 2.4 No Overflow by Default
+
+An element's visible box stays inside its field. Content that does not fit wraps, truncates with access to the full value, scrolls inside the field, or receives a larger field; it never spills over the field edge or into gutters. Fields must tolerate translated strings 30–40% longer and enlarged system fonts.
+
+Allowed exceptions:
+
+- Brand and art assets (logo, illustration, hero image) that intentionally break the grid as art direction.
+- Full-bleed backgrounds and media extending to the container or viewport edge; content on top of them stays on the grid.
+- Out-of-flow layers anchored to a trigger: menus, popovers, tooltips, and toasts. Dialogs and drawers take their width as a column span of the page grid.
+- Shadows, focus rings, and selection outlines.
+
+### 2.5 Responsive Remapping
+
+- When `m` changes, remap spans proportionally (12 → 8 → 4: span 12/6/3 → 8/4/2 → 4/4/2). Thirds on 12 columns become halves or full width on 8 columns.
+- Regions that no longer fit collapse (sidebar → drawer, inspector → sheet, table → list) instead of shrinking below a usable width.
+- Use media queries for page-level breakpoints and container queries (or platform equivalents) for panes, split views, and embedded containers.
+- Native platforms apply the same model in platform units (pt/dp/epx) with native layout containers, respecting safe areas and platform layout margins.
+
+### 2.6 Grid Plan and Implementation
+
+Before implementing, state the grid plan in the response: `m×n`, margin, gutter, row unit, and the field map of top-level regions, such as `nav: col 1–12 × row 1; sidebar: col 1–3 × row 2–12; main: col 4–12 × row 2–12`.
+
+Minimal web reference (prefer the project's existing layout system when available):
+
+```css
+:root {
+  --grid-cols: 4;
+  --grid-margin: 16px;
+  --grid-gutter: 16px;
+  --grid-row: 48px;
+  --grid-max: 1440px;
+}
+@media (min-width: 600px) {
+  :root { --grid-cols: 8; --grid-margin: 24px; --grid-gutter: 24px; }
+}
+@media (min-width: 840px) {
+  :root { --grid-cols: 12; --grid-margin: 32px; }
+}
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  grid-auto-rows: minmax(var(--grid-row), auto);
+  gap: var(--grid-gutter);
+  max-width: var(--grid-max);
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+}
+/* --grid-rows is set per breakpoint or computed from the viewport height in script. */
+.page-grid--fixed {
+  height: 100dvh;
+  padding-block: var(--grid-margin);
+  grid-template-rows: repeat(var(--grid-rows), minmax(var(--grid-row), 1fr));
+}
+.page-grid > * { min-width: 0; min-height: 0; }
+.field-subgrid { display: grid; grid-template-columns: subgrid; }
+```
+
+---
+
+## 3. Visible Copy
+
+### 3.1 Three Information Types
+
+| Information type | Example | Allowed in UI? |
+| --- | --- | --- |
+| User **design/development instructions** | “Use a 12×12 grid,” “Use minimal grayscale styling,” “Implement file synchronization” | **Never displayed**; implementation requirements only |
+| **Explicitly requested UI content** | “Show ‘My Devices’ as the page title,” “Label the button ‘Connect Device’” | **Displayed as requested** |
+| **Real product data and required states** | File names, device names, connection status, form labels, errors, and recovery actions | **Displayed as the task needs** |
+
+Requirement descriptions, system prompts, feature lists, tech stacks, layout rules, development plans, and response explanations never enter the DOM, native views, or mockups, even when they appear in the user prompt, unless the user **explicitly requests them as UI copy**.
+
+### 3.2 Allowed Copy
+
+- **Orientation:** Page names, menu labels, breadcrumbs, and necessary section headings.
+- **Actions:** Specific button verbs, control labels, options, and keyboard shortcuts.
+- **Business information:** Real user content, fields, quantities, units, dates and times, and data descriptions.
+- **Status and recovery:** Loading, completion, empty states, failure reasons, retry, and undo.
+- **Essential guidance:** High-risk confirmations, privacy and permission explanations, critical help for complex tasks, and accessibility text.
+
+If position, heading, icon, or interaction already conveys the meaning, do not add a sentence repeating it. When there is too much text, reorganize or disclose progressively instead of shrinking it.
+
+### 3.3 Prohibited Copy
+
+- **Design self-description:** `Clean modern interface`, `Built on a 12-column grid`, `Carefully crafted interactions`.
+- **AI self-reference:** `As requested`, `I have implemented this for you`, `Here is the feature showcase`.
+- **Restated requirements:** Turning `Multi-device networking, pluggable capabilities, LAN-first, cloud backup...` into a homepage paragraph, unless a product introduction page was requested.
+- **Fabricated claims and numbers:** `300% productivity improvement`, `Over 100,000 users`, `99.99% uptime` without real evidence; invented users, testimonials, partners, or statistics.
+- **Development language:** `TODO`, `Placeholder`, `Demo`, `Mock Data`, `API not connected yet`, `Coming soon`. Show the real state or hide unavailable features.
+- **Decorative filler:** `Unlock endless possibilities`, `All-in-one intelligent management`, `Welcome to the future`, second-line subtitles that add nothing.
+- **Redundant labels:** Explaining what each card or button does, an eyebrow above every heading, naming structural regions “Feature Area.”
+- **Decorative tags:** `01 / 02 / 03`, `PRO`, `NEW`, `BETA`, unless they are real numbering, states, or tiers.
+
+Source comments, debug strings, and developer metadata stay in source and never become visible. Remove framework demo pages and boilerplate.
+
+### 3.4 Writing Rules
+
+- Use one term per concept across the product (`Devices`, `Files`, `Connections`, `Settings`) and one capitalization style.
+- Navigation and buttons use short phrases. Buttons name the action and its object: `Copy to This Device`, `Delete File`, `Retry`. Avoid vague labels such as `Get Started`, `Learn More`, or `OK` when a specific verb exists.
+- An empty state is a title, at most one line of reason or help, and one action. No motivational filler or oversized illustration.
+- Errors state what happened and what to do: `Couldn't connect to NAS-01. Make sure it is on the same network, then retry.` Never drop risk or error details for brevity.
+- Prototype sample data lives only in a clearly separated development/preview data layer and is never presented as production data.
+- If content is insufficient, use real empty states, skeletons, or a minimal functional structure. Do not add sections, marketing copy, or cards to fill space.
+
+### 3.5 Final Text Audit
+
+Before delivery, check every text node, button, placeholder, pseudo-element `content`, `title`, tooltip, empty state, and conditional branch in the **rendered UI**:
+
+1. Copied or paraphrased from the task instructions? Remove unless explicitly requested for display.
+2. Design commentary, promotion, or filler? Remove.
+3. Fabricated data, unsupported claims, or demo placeholders? Replace with real data or a real empty state.
+4. Would removing it hurt task completion, error recovery, or accessibility? Restore only the shortest correct version.
+
+> Example: For “Build a minimalist grayscale file manager with Copy to This Device, using a 12×12 grid,” the page may show `Files`, `Devices`, and `Copy to This Device`. It must not show `Minimalist Grayscale File Manager`, `12×12 Grid Design`, or `This system uses a modern layout`.
+
+---
+
+## 4. Visual System
+
+### 4.1 Color
+
+Use these starter values only when the project has no theme and the user has not specified brand colors. Components reference semantic tokens, never raw values.
+
+| Token | Light | Dark |
 | --- | --- | --- |
 | `canvas` page background | `#F7F8FA` | `#15171A` |
 | `surface` panel | `#FFFFFF` | `#1E2125` |
 | `surface-muted` secondary area | `#F0F2F4` | `#262A2F` |
 | `text` primary text | `#1B1D21` | `#ECEEF1` |
 | `text-secondary` secondary text | `#555B63` | `#B5BBC3` |
-| `border` necessary divider | `#DFE2E6` | `#363C43` |
+| `border` decorative divider | `#DFE2E6` | `#363C43` |
+| `border-strong` input and control boundary | `#7A818A` | `#757C85` |
 | `primary` primary action | `#26292E` | `#E9EBEE` |
 | `on-primary` primary action text | `#F8F9FA` | `#1B1D21` |
+| `focus` focus ring | `#1B1D21` | `#ECEEF1` |
+| `danger` | `#B42318` | `#F97066` |
+| `success` | `#067647` | `#47CD89` |
+| `warning` | `#B54708` | `#FDB022` |
 
-- Do not default to large areas of pure black `#000000` or use pure white `#FFFFFF` as the sole background. Pure white can be appropriate for individual card surfaces. Use only as many colors as necessary for functionality; do not add colors merely to fill a “palette.”
-- Emphasize primary buttons through neutral light-dark contrast; use text or low-contrast surfaces for secondary buttons. Do not assign a separate color to every card or navigation item.
-- By default, distinguish chart series with grayscale values, line styles, textures, and direct labels. Introduce restrained, accessible accent colors only when distinction would otherwise be insufficient, and limit their number on a single screen. Never communicate data through color alone.
-- Use status colors only for actual meanings: failure/danger, success, warning, or pending. Prefer text and icons together to communicate status; avoid high-saturation backgrounds covering entire cards.
-- Do not generate blue-purple gradients, colorful glassmorphism, neon outlines, large glow effects, gradient headings, or meaningless colored light spots by default. Exceptions require an explicit user request or genuine brand requirement.
-- Background shades, whitespace, and thin dividers can establish hierarchy. Avoid meaningless border accumulation through nested cards. Retain essential control boundaries and interactive focus indicators.
+- `border` is for dividers only. Boundaries that identify a control (inputs, checkboxes, unselected toggles) use `border-strong` to meet 3:1 non-text contrast.
+- Avoid large areas of pure `#000000`, and pure `#FFFFFF` as the only background; white card surfaces are fine. Use only as many colors as function requires.
+- Emphasize the primary action through light-dark contrast; secondary actions use text or low-contrast surfaces. One primary action per view region.
+- Status colors only for real meaning and always paired with text or an icon. Do not flood whole cards with saturated status backgrounds.
+- Charts default to grayscale steps, line styles, textures, and direct labels. Add restrained, accessible accent colors only when distinction is otherwise insufficient. Never encode data by color alone.
+- No blue-purple gradients, colorful glassmorphism, neon outlines, glows, gradient headings, or decorative light spots unless explicitly requested or required by the brand.
 
-### 2.2 Icon Consistency
+### 4.2 Icons
 
-- **Priority:** Existing project icon library → existing native platform icons → one established icon library. Lucide or Heroicons are suitable web defaults; select one and use it consistently. Native clients should use native components or properly licensed SVG assets.
-- Icons must match their meaning. Use `search` for search, `settings` for settings, and `folder` for directories. When no suitable icon exists, use a text-only button instead of substituting an Emoji.
-- Within the same level, keep optical size, stroke weight, corner style, and alignment consistent. Common icon sizes are `16 / 18 / 20 / 24` platform units. Prefer the library's default stroke weight; avoid mixing filled, outline, photorealistic colorful, and 3D icons on one screen.
-- Icons should inherit text color by default. Only status icons should use semantic colors. Use authentic, licensed logo/brand assets, never lookalike Emoji.
-- Icon-only buttons need accessible names (such as `aria-label` on the web); purely decorative icons should be hidden from screen readers. Add short visible labels when an icon alone would make an action ambiguous.
-- AI-generated static headings, sample data, empty states, and buttons must not use Emoji such as `🚀`, `✨`, `🔥`, `🎯`, or `📁` as illustrations or icons. Preserve Emoji in the original user data.
-- Never rely on Unicode private-use characters, broken icon-font glyphs, or system Emoji fallback as an “icon solution.” When icon resources are missing, favor text and add a mature icon dependency.
+- **Source priority:** project icon library → native platform icons → one established library (Lucide or Heroicons on the web). Never mix libraries.
+- Icons match their meaning (`search`, `settings`, `folder`). When no suitable icon exists, use a text-only button.
+- Keep optical size, stroke weight, corner style, and alignment consistent at each level. Sizes `16 / 20 / 24`; use the library's default stroke. Do not mix filled, outline, colorful, and 3D styles on one screen.
+- Icons inherit text color; only status icons use semantic colors. Logos use real licensed assets.
+- Icon-only buttons need an accessible name (`aria-label` on the web) and a tooltip on desktop; decorative icons are hidden from assistive technology. Add a visible label when the icon alone is ambiguous.
+- Never use Unicode private-use characters, broken icon-font glyphs, or system Emoji fallback. When icon resources are missing, use text and add an established icon dependency.
 
-### 2.3 Avoid Generic AI Template Aesthetics
+### 4.3 Typography
 
-- Do not automatically create the formulaic “small pill label + oversized headline + explanatory subtitle + three feature cards” layout.
-- Do not decorate interfaces with meaningless `01 / 02 / 03`, `PRO`, `NEW`, `BETA`, `Smart`, or `Efficient` labels. Display them only when they represent real numbering, product states, or subscription tiers.
-- Avoid giving every section a heading, description, divider, shadow, and card. Let content dictate local density. One visual focal point is usually sufficient.
-- Avoid shadows on every button, text fade-ins on every paragraph, hover lift on every card, or background glows everywhere. Interaction feedback should be restrained and consistent.
-- Prefer system or existing project fonts. Avoid mixing decorative heading fonts without a business reason. Achieve visual quality primarily through typography, spacing, alignment, and hierarchy.
+- Prefer system or existing project fonts. No decorative display font without a brand reason.
+- Starter scale: `12 / 14 / 16 / 20 / 24 / 32` with line heights `16 / 20 / 24 / 28 / 32 / 40`, keeping text on the 4-point rhythm. Use at most four levels per screen (title, section, body, meta), differentiated by size, weight, and spacing.
+- Body text is 14 in dense desktop tools and 16 elsewhere; nothing below 12. On mobile web, inputs use ≥ 16 to prevent automatic zoom.
+- CJK body text uses a line height of about `1.5–1.7`. Long-form text is limited to about 60–80 Latin characters or 30–40 CJK characters per line.
+- Numeric columns and changing numbers use `tabular-nums`. Truncate file names in the middle so the extension stays visible, with a way to see the full name.
 
----
+### 4.4 Tokens, Spacing, and Shape
 
-## 3. Zero-Noise Rules for Visible Copy
-
-### 3.1 Strictly Distinguish Three Information Types
-
-| Information type | Example | Allowed in UI? |
-| --- | --- | --- |
-| User **design/development instructions** | “Use a 12×12 grid,” “Use minimal grayscale styling,” “Implement file synchronization” | **Do not display directly**; implementation requirements only |
-| **Explicitly requested UI content** | “Show ‘My Devices’ as the page title,” “Label the button ‘Connect Device’” | **Display as requested** |
-| **Real product data and required states** | File names, device names, connection status, form labels, errors, and recovery actions | **Display as needed by the task** |
-
-By default, prevent requirement descriptions, system prompts, feature lists, tech stacks, layout rules, development plans, and response explanations from entering the DOM, desktop views, mobile screens, or design mockups. Even if such text appears in the user prompt, treat it as an instruction first. Display it only when **explicitly requested as UI copy**.
-
-### 3.2 Allowed UI Copy
-
-Keep and encourage:
-
-- **Navigation and orientation:** Page names, menu labels, paths, and necessary section headings.
-- **Actions:** Specific button verbs, control labels, options, and keyboard shortcuts.
-- **Business information:** Actual user content, fields, quantities, units, dates/times, and data descriptions.
-- **Status and recovery:** Loading, completion, empty states, failure reasons, retries, and undo actions.
-- **Essential guidance:** High-risk confirmations, privacy/permission explanations, critical assistance for complex tasks, and accessibility text.
-
-Do not automatically add “This feature helps you...” beneath a clear, self-explanatory control. If position, headings, icons, or interaction already convey the information, remove redundant sentences. When there is too much text, reorganize information, progressively disclose details, or improve components instead of shrinking all explanatory content to fit.
-
-### 3.3 Prohibited UI Copy
-
-**Do not display the following in the UI by default:**
-
-- Design self-description: `Clean modern interface`, `Uses a 12×12 grid system`, `Carefully crafted interactions`, `Design principles`.
-- AI self-reference: `As requested`, `I have implemented this for you`, `Here is the feature showcase`, `Here we will`.
-- Restated requirements: Turning `Multi-device mesh networking, pluggable capabilities, LAN-first connectivity, cloud backups...` into a long homepage paragraph unless a product introduction page was explicitly requested.
-- Fabricated promises or numbers: `300% productivity improvement`, `Over 100,000 users`, `99.99% availability` without real evidence.
-- Development/testing language: `TODO`, `Placeholder`, `Demo`, `Mock Data`, `API not connected yet`, `Feature under development`, `Component showcase`. Show real states or hide unavailable features in production UI.
-- Decorative filler: `Unlock endless possibilities`, `Delivering the ultimate experience`, `All-in-one intelligent management`, `Make work more efficient`, `Welcome to the future`, and unnecessary second-line subtitles.
-- Redundant explanatory labels: Repeatedly describing each card or button, adding an eyebrow above every heading, or naming purely structural regions “Feature Area.”
-
-**Separate source comments from UI copy:** Necessary code comments may remain in source files, but comments, debug strings, and developer metadata must never become visible UI. Proactively remove framework-generated demo pages, documentation sections, and boilerplate content.
-
-### 3.4 Copy Length and Accuracy
-
-- Use consistent product terminology: `Devices`, `Files`, `Connections`, `Settings`. Prefer short phrases for navigation and buttons, not complete explanatory sentences added to fill space.
-- Use precise action labels such as `Copy to This Device`, `Delete`, or `Retry`. Avoid vague labels such as `Get Started`, `Learn More`, or `Submit` unless genuinely appropriate.
-- An empty state usually needs only a title, optionally one necessary explanation/help line, and one action. Avoid motivational filler, Emoji, and oversized decorative illustrations.
-- Make errors specific and actionable, such as `Connection failed. Check your network and retry.` Do not omit critical error or risk details in the name of brevity.
-- Do not fabricate user records, team members, testimonials, partnerships, or statistics. When a prototype needs sample data, use explicitly separated fake data **only in the development/preview data layer**, and never represent it as real production data.
-- If content is insufficient, use genuine empty states, skeletons, or a minimal functional structure. Do not add feature sections, marketing copy, or extra cards merely to occupy grid space.
-
-### 3.5 Content Inventory Before Design and Word-by-Word Review Afterward
-
-Before generating, internally compile a “visible copy inventory” (never place it on the page): `page name → navigation → fields → actions → states → essential help`. Any text outside that inventory and actual business data must have a clear justification or be removed.
-
-Before delivery, inspect the **rendered UI** for every text node, button, placeholder, pseudo-element `content`, tooltip, empty state, and demo entry:
-
-1. Is anything copied or paraphrased from the user's **task instructions**? Remove it unless explicitly requested for display.
-2. Is there design commentary, promotional filler, or text added just to fill space? Remove it.
-3. Are there fabricated data, unsupported claims, or demo placeholders? Replace them with real data or genuine empty states.
-4. Would removing the text undermine task completion, error recovery, or accessibility? Restore only the shortest necessary correct version.
-
-> Example: If the request is “Build a minimalist grayscale file manager with Copy to This Device, using a 12×12 grid,” the page may show `Files`, `Devices`, and `Copy to This Device`. It must not automatically display `Minimalist Grayscale File Manager`, `12×12 Grid Design`, or `This system uses a modern layout` as titles or descriptions.
-
----
-
-## 4. Only Three Responsive Grids
-
-Grid notation means “columns × rows.” **Columns form the actual horizontal alignment system; rows are a logical guide for organizing the initial viewport.** Never lock scrolling page row heights just to satisfy the grid convention.
-
-| Available workspace width | Grid | Recommended outer margin | Column gap | Typical structure |
-| --- | --- | --- | --- | --- |
-| **Desktop ≥1024px** | **12×12** | 32px | 20px | Navigation spans 2–3 columns; main content 9–10 columns |
-| **Tablet 600–1023px** | **9×9** | 24px | 16px | Main content spans 6–9 columns; secondary regions may collapse |
-| **Mobile <600px** | **4×12** | 16px | 12px | Main flow spans 4 columns; occasional 2+2 side-by-side layout |
-
-- Choose based on **actual available page/workspace width**. A narrow desktop app window may use the tablet or mobile layout. For split views, sidebars, and embedded containers, prefer container queries or equivalent platform mechanisms.
-- Align headings, navigation, lists, tables, and cards to column lines. Components may span multiple columns; individual controls do not each need to fill one cell.
-- Title bars, sidebars, footers, and overlays need not be forced into identical column spans. Components may use Flex/Stack and local layouts internally.
-- The `12/9/12` rows serve as logical groupings for an initial viewport or fixed workspace. Long pages, chats, tables, and lists use natural heights and scrolling. Do not clip content to force a fixed row count.
-- Never add empty cards, extra headings, descriptions, or decorations to fill the grid. The grid organizes existing information.
-
-**Minimal web implementation reference (prefer the project's existing layout system when available):**
-
-```css
-:root {
-  --grid-cols: 4;
-  --grid-rows-guide: 12;
-  --page-margin: 16px;
-  --grid-gap: 12px;
-}
-@media (min-width: 600px) {
-  :root { --grid-cols: 9; --grid-rows-guide: 9; --page-margin: 24px; --grid-gap: 16px; }
-}
-@media (min-width: 1024px) {
-  :root { --grid-cols: 12; --grid-rows-guide: 12; --page-margin: 32px; --grid-gap: 20px; }
-}
-.page-grid {
-  display: grid;
-  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
-  column-gap: var(--grid-gap);
-  row-gap: var(--space-4, 16px);
-  padding-inline: var(--page-margin);
-}
-.page-grid > * { min-width: 0; }
-/* --grid-rows-guide is for planning only; do not use it as fixed grid-template-rows for ordinary scrolling containers. */
-```
-
----
-
-## 5. Typography, Tokens, Spacing, and Hierarchy
-
-### 5.1 Simple, Semantic Tokens
-
-Reuse existing project tokens first. For new projects, define at least:
+Reuse project tokens first. New projects define at least:
 
 ```text
-colors:  canvas / surface / surface-muted / text / text-secondary / border
-         / primary / on-primary / focus / success / warning / danger
+colors:  canvas / surface / surface-muted / text / text-secondary / border / border-strong
+         / primary / on-primary / focus / danger / success / warning
 text:    title / section / body / meta / numeric
-space:   4 / 8 / 12 / 16 / 24 / 32 / 48
-radius:  none / small / medium / large
-motion:  fast / normal / slow
-layout:  columns / rows-guide / margin / gap
-icons:   library / default-size / stroke-weight
+space:   4 / 8 / 12 / 16 / 24 / 32 / 48 / 64
+radius:  0 / 4 / 8 / 12
+shadow:  none / overlay
+motion:  fast 100ms / normal 200ms / slow 300ms
+layout:  columns / row-unit / margin / gutter / max-width
+icons:   library / size / stroke
 ```
 
-- Base spacing on a 4- or 8-unit rhythm, allowing occasional fine adjustments. Use a consistent radius system instead of inventing a new radius for each card type.
-- Keep typography levels limited (title, section, body, supporting text). Differentiate them with size, weight, line height, and spacing; avoid tiny low-contrast text.
-- For Chinese body text, start with a line-height around `1.5–1.7`. Limit line length for long-form content. Use `tabular-nums` for numeric columns and changing numbers; truncate file names in the middle when necessary while preserving a way to view the full name.
-- Recheck tonal steps, contrast, and typography in dark mode. Do not mechanically reduce all font weights by one level.
-- For nested rounded shapes with uniform spacing, maintain visually concentric corners; an approximate outer radius of “inner radius + spacing” may help, but judge by the actual contours.
-- Do not sacrifice control boundaries or visible focus indicators just to eliminate borders. `:focus-visible` outlines or double-ring shadows are acceptable if clearly distinguishable.
+- Grid margins and gutters come from the spacing scale. Padding inside fields uses the same scale.
+- One radius per component type. Nested rounded shapes stay visually concentric: outer radius ≈ inner radius + spacing.
+- Shadows belong to floating layers (menus, dialogs, toasts), not to every card or button. Separate in-flow content with background steps, whitespace, or thin dividers instead of nested bordered cards.
+- Removing borders never removes control boundaries or a visible `:focus-visible` indicator.
+- In dark mode, recheck tonal steps, contrast, and type weight instead of inverting mechanically.
 
-### 5.2 Information Hierarchy and Whitespace
+### 4.5 Hierarchy and Density
 
-- Identify the screen's primary task, primary action, and optional secondary actions. Let real functionality determine information density. Avoid gratuitous centering, oversized blank areas, and forced three-column layouts.
-- Format similar information consistently; establish hierarchy through spacing, size, and necessary dividers rather than excessive nested cards.
-- Dense admin interfaces, file managers, and developer tools may remain compact. A “premium” appearance does not require every container to have abundant whitespace.
-- The less content a page has, the fewer components it should use. Do not explain away empty space with additional copy.
+- Identify the screen's primary task and primary action; one visual focal point is usually enough. Let real content set density.
+- Dense admin interfaces, file managers, and developer tools may stay compact; quality does not require generous whitespace everywhere.
+- Format similar information consistently. Not every section needs a heading, description, divider, shadow, and card.
+- Avoid the template pattern “pill label + oversized headline + explanatory subtitle + three feature cards.”
+- Fewer components for less content. Never explain empty space with copy.
 
 ---
 
-## 6. Components and Interaction Semantics
+## 5. Components and Interaction
 
-Prefer established components appropriate to the actual task:
-
-| Purpose | Suggested component | Key checks |
+| Purpose | Component | Key checks |
 | --- | --- | --- |
-| Select field value | Select / Combobox / Radio | Selected value visible; search available for long option lists |
-| Execute one of several actions | Dropdown Menu | Distinct from field selection; destructive actions prominent |
-| Immediate toggle | Switch | On/off states clear; accessible name provided |
-| Select multiple items | Checkbox | Label and click target aligned |
-| Short decision/confirmation | Modal / Dialog | Focus handling, Escape, and cancellation behavior |
-| Long settings/complex editing | Drawer / Full page | Avoid accidental closure and loss of input |
-| Lightweight feedback | Toast | Does not obstruct actions; important errors remain accessible |
-| Destructive action | Confirmation or undo mechanism | Accurate action label and explicit consequences |
-| Additional information | Tooltip / Essential help | Keyboard-accessible on desktop; accessible on mobile |
+| Select a field value | Select / Combobox / Radio | Selected value visible; search for long lists |
+| Run one of several actions | Dropdown Menu | Distinct from value selection; destructive items separated |
+| Immediate toggle | Switch | Takes effect at once; accessible name |
+| Select multiple items | Checkbox | Label is part of the click target |
+| Short decision | Dialog | Focus trapped and restored; Escape and Cancel work |
+| Long or complex editing | Drawer / full page | No accidental close that loses input |
+| Lightweight feedback | Toast | Does not cover actions; errors stay accessible after it hides |
+| Destructive action | Confirmation or undo | Label names the consequence (`Delete 3 Files`) |
+| Supplementary information | Tooltip | Keyboard-reachable; never the only place for essential information |
 
-- Components must support applicable `default`, `hover`, `focus`, `pressed`, `selected`, `disabled`, `loading`, `empty`, and `error` states. Do not hide all interactions behind hover.
-- **IME:** Check `isComposing` and composition events before sending on Enter to avoid accidental submission during Pinyin candidate selection. Do not indiscriminately block all Enter presses for a fixed 500ms after `compositionend`.
-- **Scrolling:** For streamed or incrementally loaded content, auto-follow only when the user is near the bottom. Pause when the user scrolls upward intentionally and provide a way to return to the bottom. Avoid per-character blur animation and costly compositing layers.
-- **Dragging:** Use pointer capture or a mature library. Provide minimum panel widths, keyboard alternatives, and cancellation. Do not automatically close a panel when dragged past 80% unless requested.
-- **Motion:** Transitions of approximately `100–300ms` are suitable for feedback and spatial changes. Avoid default staggered entrances, gratuitous bouncing, glows, and elaborate scroll animation. Respect reduced-motion preferences.
-- **Copy is still subject to §3:** States, toasts, tooltips, and empty states must not contain AI self-reference, leaked prompts, filler, or Emoji.
-
----
-
-## 7. Platform Differences and Accessibility
-
-- **Web:** Use semantic HTML. Buttons perform actions; links navigate. Support font scaling and responsive layout. Fixed headers/footers must not conceal critical content. Avoid horizontal overflow at different widths.
-- **Desktop:** Prioritize efficient workspaces, keyboard navigation, shortcuts, context menus, multiple panes, resizable layouts, and persistent layout preferences. Do not force mobile card patterns onto desktop software.
-- **Tablet:** Support landscape/portrait orientation, touch, external keyboards, and split screen. Secondary navigation may collapse.
-- **Mobile:** Provide adequately sized touch targets, safe-area and on-screen keyboard avoidance, and reachable primary actions. Avoid tiny complex overlays and deeply nested cards.
-- **Accessibility:** For web, reference WCAG 2.2 AA: contrast ratio ≥4.5:1 for ordinary text/background and ≥3:1 for large text; visible focus, keyboard access, genuine form labels, accessible names for icon buttons, and error recovery. Never rely solely on color to convey states.
-- **All platforms:** Support long text, localization, empty/loading/error states, and system font enlargement. Respect reduced-motion settings wherever animation is used.
+- **States:** Cover applicable `default`, `hover`, `focus`, `pressed`, `selected`, `disabled`, `loading`, `empty`, and `error`. Never hide functionality behind hover only.
+- **Forms:** Every field has a visible label; a placeholder is not a label. Use correct input types and `autocomplete`. Validate on blur or submit, show the error next to the field with how to fix it, keep the user's input, and move focus to the first error. Mark required or optional fields consistently.
+- **Loading:** Skeletons mirror the final field layout to prevent layout shift. Disable or show progress on submitting actions to prevent duplicates.
+- **IME:** Check `isComposing` and composition events before submitting on Enter so CJK candidate selection never sends.
+- **Scrolling:** Streamed or incremental content auto-follows only when the user is near the bottom; pause on manual upward scroll and offer a return-to-bottom control.
+- **Dragging:** Use pointer capture or an established library; provide minimum sizes, a keyboard alternative, and cancellation. No unrequested snap-to-close thresholds.
+- **Motion:** `100–300ms` transitions for feedback and spatial change. No default staggered entrances, bouncing, or scroll-driven effects. Respect reduced-motion settings.
 
 ---
 
-## 8. Mandatory Pre-Delivery Review
+## 6. Platforms and Accessibility
 
-**Do not inspect source code alone; prioritize the actual running UI, screenshots, and final visible content.** Where possible, validate representative desktop, tablet, and mobile widths.
-
-### P0: Fix Immediately; Do Not Deliver
-
-- [ ] AI-added Emoji used for navigation, buttons, features, illustrations, empty states, or prompts (except genuine user content).
-- [ ] The interface renders user prompts, restated requirements, design/technical explanations, or internal system/developer information.
-- [ ] The interface shows unauthorized realistic-looking statistics, fabricated customers/reviews/credentials, or unsupported marketing promises.
-- [ ] Primary interactions are unusable, critical content is missing, severe accessibility barriers exist, or sensitive private information is exposed.
-
-### P1: Visual and Usability Issues to Fix
-
-- [ ] Unrequested blue-purple gradients, neon colors, colorful icons, meaningless strong accent colors, or arbitrary color coding.
-- [ ] Unnecessary visible copy: decorative eyebrow labels, repeated subtitles, explanations of card functions, AI self-reference, and placeholder copy.
-- [ ] Multiple inconsistent icon libraries, Emoji fallback glyphs, or misaligned/unclear icons.
-- [ ] Violation of desktop `12×12` / tablet `9×9` / mobile `4×12` baselines, or content squeezed into fixed row counts.
-- [ ] Missing essential states, inaccessible dialogs, invisible focus, accidental mobile touches, or layout overflow.
-
-### P2: Detail Quality and Consistency
-
-- [ ] Unnecessary multiple borders, shadows, nested cards, extra labels, or visual noise.
-- [ ] Too many type levels, inappropriate line lengths, shifting numbers, or file names truncated so their extensions disappear.
-- [ ] Excessive motion, scroll behavior overriding user control, unclear dark-mode hierarchy, or inadequate contrast.
-
-**Review procedure:**
-
-1. **Inspect icons:** Check navigation, buttons, states, cards, and empty states individually. Search newly written component strings for Emoji and inconsistent icon sources.
-2. **Inspect colors:** Review CSS/theme variables and inline styles. For every non-neutral color, determine whether it is an existing brand color, a genuine semantic color, or explicitly requested by the user. Otherwise remove it.
-3. **Inspect text:** Collect final visible text (DOM, screenshots, or native views) and check each item against the §3 blacklist for prompt leakage. Pay particular attention to `placeholder`, `title`, tooltips, pseudo-elements, and conditional branches.
-4. **Inspect layout:** Check all three width classes, usable window width, scrolling content, long text, and empty states. Remove decorative regions added to fill the grid.
-5. **Inspect behavior:** Test primary actions, keyboard, touch, loading/failure, dark mode if enabled, reduced motion, and accessible names.
-
-If you cannot run the UI or capture screenshots, perform a static review and explicitly identify unverified areas. Never claim that visual acceptance testing has passed without verification.
+- **Web:** Semantic HTML; buttons act, links navigate. Sticky headers and footers must not cover focused elements or critical content. No horizontal overflow at any width.
+- **Desktop:** Efficient workspaces, keyboard navigation, shortcuts, context menus, multiple panes, resizable layouts, and persisted layout preferences. Do not force mobile card patterns onto desktop software.
+- **Tablet:** Portrait and landscape, touch, external keyboard, and split screen; secondary navigation may collapse.
+- **Mobile:** Safe areas, on-screen keyboard avoidance, primary actions within thumb reach, no tiny overlays or deeply nested cards.
+- **Target size:** Web ≥ 24×24 CSS px (WCAG 2.5.8), 44 preferred for touch; iOS ≥ 44pt; Android ≥ 48dp.
+- **Contrast (WCAG 2.2 AA):** Text ≥ 4.5:1, large text ≥ 3:1; control boundaries, focus indicators, and meaningful icons ≥ 3:1 against adjacent colors.
+- **Always:** Visible focus, full keyboard access, real form labels, accessible names, error recovery, no state conveyed by color alone, support for long text, localization, and system font enlargement, and respect for reduced motion.
 
 ---
 
-## 9. Output Rules for Different Tasks
+## 7. Pre-Delivery Review
 
-- **Generate UI:** Handle real content and primary flows first; follow §0–§8. Do not insert “design notes” or “development remarks” into the page. After implementation, briefly tell the user where changes were made, necessary technical decisions, and actual verification results.
-- **Refactor UI:** Preserve existing business copy, real data, and core interactions. Remove redundant content, inappropriate colors, and incorrect icons only when supported by clear evidence. Do not indiscriminately erase a product's brand identity.
-- **Review UI:** Report the most important issues as `location/evidence → severity → specific fix → verification method`. Do not assign unsupported “premium feel” scores or write review notes onto the page.
-- **Explicit requests for strong branding, colorful illustration, marketing copy, or Emoji functionality:** Honor those requirements within their stated scope; maintain consistency, restraint, and accessibility elsewhere.
+Review the **running UI, screenshots, and final visible content**, not source code alone. Validate representative widths for each column count the screen supports.
 
-## References and Scope
+### P0: Do Not Deliver
 
-The design principles of these projects have been selected, reorganized, and integrated into this Skill rather than copied verbatim from their original Skill files:
+- [ ] AI-added Emoji or dingbats used as icons, illustrations, or decoration (genuine user content excepted).
+- [ ] Rendered prompts, restated requirements, design or technical explanations, or internal developer information.
+- [ ] Fabricated statistics, customers, testimonials, credentials, or unsupported promises.
+- [ ] Broken primary interactions, missing critical content, severe accessibility barriers, or exposed private data.
 
-- Anthropic `frontend-design`: Practical purpose of UI content, avoidance of template-like layouts, and restrained motion. https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md
-- `ui-ux-pro-max-skill`: Consistent icon style, SVG instead of Emoji, responsive layouts, and accessibility review. https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
-- Vercel `web-interface-guidelines`: Icon-button labels, forms, focus, content overflow, and performance guidelines. https://github.com/vercel-labs/web-interface-guidelines
-- SuperPlane `ui-copy`: Task-focused UI copy, actionable button labels, and removal of unnecessary text. https://github.com/superplanehq/superplane/blob/main/.agents/skills/ui-copy/SKILL.md
-- `design-taste`: Avoidance of repetitive cards, exaggerated gradients, and default AI template patterns. https://github.com/madebymustafa/design-taste
+### P1: Must Fix
+
+- [ ] Grid violations: column count not from 4/8/12/24 for the container width, fields off grid lines, elements overflowing their field without an allowed exception, or flow content clipped to fit fixed rows.
+- [ ] Unrequested gradients, neon, colorful icons, decorative accent colors, or arbitrary color coding.
+- [ ] Unnecessary copy: eyebrows, repeated subtitles, card explanations, placeholder text.
+- [ ] Mixed icon libraries, fallback glyphs, or misaligned icons.
+- [ ] Missing states, placeholder-as-label, inaccessible dialogs, invisible focus, contrast below §6, undersized touch targets, or layout overflow.
+
+### P2: Polish
+
+- [ ] Stacked borders, shadows on in-flow content, nested cards, or extra labels.
+- [ ] Too many type levels, poor line length, shifting numbers, or file names losing extensions.
+- [ ] Excessive motion, scroll hijacking, or unclear dark-mode hierarchy.
+
+**Procedure:**
+
+1. **Layout:** Overlay the grid (browser grid inspector or a temporary overlay that is never shipped) at each width class. Confirm field edges sit on grid lines, nothing overflows, and long text, scrolling, and empty states hold. Remove regions added only to fill the grid.
+2. **Text:** Collect the final visible text and audit it per §3.5.
+3. **Icons:** Check navigation, buttons, states, and empty states; search new strings for Emoji and inconsistent icon sources.
+4. **Color:** For every non-neutral color in themes, CSS, and inline styles, confirm it is a brand color, a real semantic color, or explicitly requested; otherwise remove it. Check contrast.
+5. **Behavior:** Test primary actions, keyboard, touch, loading and failure, dark mode if enabled, reduced motion, and accessible names.
+
+If the UI cannot be run or captured, perform a static review and list what was not verified. Never claim visual acceptance without verification.
+
+---
+
+## 8. Output by Task Type
+
+- **Generate UI:** Real content and primary flows first, following §0–§7. After implementation, tell the user where changes were made, the grid plan, key technical decisions, and actual verification results.
+- **Refactor UI:** Preserve existing business copy, real data, core interactions, and brand identity. Remove redundant content, inappropriate colors, and wrong icons only with clear evidence. Align to the existing grid; introduce this Skill's grid only for new screens or when asked.
+- **Review UI:** Report the most important issues as `location/evidence → severity → specific fix → verification method`. No unsupported “premium feel” scores; never write review notes onto the page.
+- **Explicit requests for strong branding, colorful illustration, marketing copy, or Emoji features:** Honor them within their stated scope and keep consistency, restraint, and accessibility elsewhere.
+
+## References
+
+The principles below were selected, reorganized, and integrated rather than copied verbatim:
+
+- Josef Müller-Brockmann, *Grid Systems in Graphic Design*: Modular grids, fields, and gutters.
+- Material Design window size classes: Width breakpoints and 4/8/12-column layouts. https://m3.material.io/foundations/layout/applying-layout/window-size-classes
+- Ant Design Grid: 24-column grid for data-dense interfaces. https://ant.design/components/grid
+- Anthropic `frontend-design`: Purposeful UI content, avoidance of template layouts, and restrained motion. https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md
+- `ui-ux-pro-max-skill`: Consistent icon style, SVG instead of Emoji, and accessibility review. https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+- Vercel `web-interface-guidelines`: Icon-button labels, forms, focus, overflow, and performance. https://github.com/vercel-labs/web-interface-guidelines
+- SuperPlane `ui-copy`: Task-focused copy and actionable button labels. https://github.com/superplanehq/superplane/blob/main/.agents/skills/ui-copy/SKILL.md
+- `design-taste`: Avoidance of repetitive cards, exaggerated gradients, and AI template patterns. https://github.com/madebymustafa/design-taste
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/
 
-**Important:** The `12×12`, `9×9`, and `4×12` layouts are grid conventions specific to this Skill. Row counts are logical guides, not industry standards requiring web pages to have fixed row counts. The default grayscale palette and prohibition on AI-added Emoji and redundant copy are explicit design preferences of this project. Essential accessibility and business feedback always take priority.
+The grid parameters, grayscale palette, and the bans on AI-added Emoji and redundant copy are conventions of this Skill.
