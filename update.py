@@ -13,7 +13,11 @@ WINDOWS_INSTRUCTIONS = {
 
 
 def instruction_targets(home: Path) -> list[Path]:
-    targets = [home / ".codex" / "AGENTS.md", home / ".dsh" / "AGENTS.md"]
+    targets = [
+        home / ".codex" / "AGENTS.md",
+        home / ".dsh" / "AGENTS.md",
+        home / ".gemini" / "AGENTS.md",
+    ]
     if os.name == "nt":
         targets.extend(
             home / client_dir / relative
@@ -34,16 +38,22 @@ def sync(home: Path) -> None:
     subprocess.run(["git", "-C", str(source), "pull", "--ff-only"], check=True)
     targets = instruction_targets(home)
     copy_instructions(source / "AGENTS.md", targets)
-    shutil.copytree(
-        source / "skills",
+    skills_targets = (
         home / ".agents" / "skills",
-        dirs_exist_ok=True,
-        ignore=shutil.ignore_patterns("tmp", "*.zh.md"),
+        home / ".gemini" / "config" / "skills",
     )
+    for target in skills_targets:
+        shutil.copytree(
+            source / "skills",
+            target,
+            dirs_exist_ok=True,
+            ignore=shutil.ignore_patterns("tmp", "*.zh.md"),
+        )
     shutil.copytree(source / "tmp", source.parent / "tmp", dirs_exist_ok=True)
     for target in targets:
         print(f"Updated {target}")
-    print(f"Updated {home / '.agents' / 'skills'}")
+    for target in skills_targets:
+        print(f"Updated {target}")
     print(f"Updated {source.parent / 'tmp'}")
 
 
