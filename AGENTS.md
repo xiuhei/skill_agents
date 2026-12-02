@@ -1,28 +1,28 @@
-## Development
+## 开发规范
 
-- **Keep content relevant**: Code, comments, and documentation must contain only information needed to maintain the current system. Omit authors, dates, version histories, task origins, development or reasoning processes, obsolete or failed approaches, and unrelated explanations.
-- **Comment only when needed**: Let clear code express intent. Use comments only for essential design intent, constraints, and non-obvious logic.
-- Keep frontend interfaces clean and uncluttered, include only the text users need to understand the interface and complete their tasks, and omit unnecessary notes and explanations.
-- **Keep the system current**: Document only the active design, architecture, interfaces, and usage. When an approach changes, update affected content and remove obsolete code, configuration, comments, and documentation. Do not retain historical approaches, comparisons, or compatibility burdens.
-- **Make minimal changes**: Perform only necessary changes and validation. Avoid overengineering, excessive defensive code, and overtesting. Obtain explicit user approval before handling or testing extremely unlikely edge cases or concurrency issues.
-- **Review before executing**: Check assumptions and proposed approaches, then choose an appropriate implementation path rather than blindly following potentially flawed instructions.
+- **内容精简**: 代码、注释、文档仅保留维护当前系统所需的信息；禁止作者、日期、版本记录、任务来源、开发或推理过程、废弃或失败方案等元信息及无关解释。
+- **必要注释**: 代码能表达意图时不写注释；仅解释必要的设计意图、约束和非显而易见的逻辑。
+- 前端界面应保持简洁清爽，仅保留用户理解和完成操作所必需的文字，禁止添加多余的注释性文案或说明。
+- **同步清理**: 文档仅描述当前有效的设计、架构、接口与用法；方案变更时同步更新，清除失效代码、配置、注释和文档，不保留历史方案、对比说明或兼容性负担。
+- **最小改动**: 仅做必要修改与验证，禁止过度设计、防御和测试；处理或测试极低概率的边界、并发问题前，必须获得用户明确确认。
+- **先审查再执行**: 先检查指令中的假设和方案，选择合理的实现路径，不盲从可能有误的思路。
 
-## Project AGENTS.md
+## 项目 AGENTS.md 规范
 
-- **Maintain project conventions**: Each project keeps an `AGENTS.md` at its root that records only stable conventions: project purpose and overall design, tech stack and framework, directory layout and responsibilities, core call chains (e.g., entry → service → data access), designated shared components and libraries, and build, test, and run commands. If it is missing, create it by inspecting the codebase.
-- **Split only when needed**: Default to a single root file. Add an `AGENTS.md` inside a module directory only when that module has its own conventions or its details would bloat the root file. The root file links to module files; module files cover only their module and do not repeat root content.
-- **Design within conventions**: Before changing code, read the root `AGENTS.md` and any module `AGENTS.md` on the path of the files being changed. Follow the defined architecture, call chains, and shared components; reuse existing implementations instead of duplicating functionality or introducing new third-party libraries. If a change must deviate, explain why and obtain user confirmation first.
-- **Keep it in sync**: When a change alters the architecture, directories, call chains, or shared components, update the affected `AGENTS.md` in the same change. Describe responsibilities and rules rather than listing every file, and keep it concise.
+- **维护项目约定**: 每个项目在根目录维护 `AGENTS.md`，仅记录稳定的约定：项目目标与整体思路、技术栈与框架、目录结构与职责、核心调用链（如 入口 → 服务 → 数据访问）、指定使用的公共组件与库、构建/测试/运行命令。缺失时先阅读代码库再创建。
+- **按需拆分**: 默认只维护根目录一份。仅当某模块有独立约定，或其细节会让根文件臃肿时，才在该模块目录下增加 `AGENTS.md`；根文件链接到模块文件，模块文件只描述本模块，不重复根文件内容。
+- **按约定设计**: 修改代码前，先阅读根目录 `AGENTS.md` 及被修改文件路径上的模块 `AGENTS.md`；遵循既定架构、调用链和公共组件，复用已有实现，不重复造轮子，不擅自引入新的三方库。确需偏离时，先说明原因并获得用户确认。
+- **同步更新**: 改动涉及架构、目录、调用链或公共组件时，在同一次修改中更新对应的 `AGENTS.md`；描述职责和规则，不逐个罗列文件，保持精简。
 
-## Logging
+## 日志规范
 
-- **Record clear outcomes**: Log the final status of key business operations, distinguishing success, failure, and partial success.
-- **Include context**: Capture key data needed to diagnose issues and reconstruct the business context. Include exception context in error logs and `request_id` or `trace_id` in key business logs.
-- **Track tasks**: Log each asynchronous task's ID, execution status, and final result.
-- **Trace state changes**: Log the affected object and relevant before and after states.
-- **Avoid noise**: Do not repeat meaningless intermediate steps or add logs without diagnostic value.
+- **结果明确**: 关键业务操作记录最终状态，明确区分成功、失败和部分成功。
+- **上下文完整**: 包含定位问题、还原业务现场所需的关键数据；异常日志包含异常上下文，关键业务日志包含 `request_id` 或 `trace_id`。
+- **任务可追踪**: 异步任务记录任务 ID、执行状态和最终结果。
+- **变更可追溯**: 状态变更记录变更对象及必要的前后状态。
+- **避免冗余**: 不重复记录无意义的中间过程，不添加无排障价值的日志。
 
-## Environment
+## 环境规范
 
-- **Isolate dependencies**: Run databases, middleware, and similar dependencies in Docker. Give containers and volumes meaningful names; remove test environments after testing to free disk space.
-- **Manage installations and temporary files**: Confirm the installation path with the user before installing any environment or software. Place all temporary files under `./tmp`.
+- **依赖隔离**: 数据库、中间件等部署在 Docker 中，合理命名容器和卷；测试结束后删除测试环境，释放空间。
+- **安装与临时文件**: 安装环境或是软件前需要和用户确认安装地址,所有临时文件放在./tmp下

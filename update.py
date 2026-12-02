@@ -47,7 +47,7 @@ def sync(home: Path) -> None:
             source / "skills",
             target,
             dirs_exist_ok=True,
-            ignore=shutil.ignore_patterns("tmp", "*.zh.md"),
+            ignore=shutil.ignore_patterns("tmp"),
         )
     shutil.copytree(source / "tmp", source.parent / "tmp", dirs_exist_ok=True)
     for target in targets:

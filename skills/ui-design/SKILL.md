@@ -1,110 +1,110 @@
 ---
 name: ui-design
-description: Use when designing, implementing, refactoring, or reviewing web, desktop, tablet, and mobile UIs. Enforces a modular grid (4/8/12/24 columns by container width, every element in a rectangle of whole modules, nested sub-grids, no default overflow), minimal and authentic UI copy kept separate from requirements, consistent icons (never Emoji as UI icons), and a restrained black-white-gray palette. Covers tokens, typography, components, interaction, responsiveness, accessibility, and pre-delivery review.
+description: 设计、实现、重构或审查网页、桌面客户端、平板与移动端 UI 时使用。强制执行模块化网格（按容器宽度取 4/8/12/24 列，所有元素放在由整数模块组成的长方形区块中，可嵌套子网格，默认禁止超框）、与需求隔离的极简真实文案、统一图标（禁止以 Emoji 充当图标）以及克制的黑白灰配色。覆盖 Token、排版、组件、交互、响应式、无障碍和交付前审查。
 ---
 
 # UI Design
 
-## 0. Scope and Priority
+## 0. 适用范围与优先级
 
-This Skill applies to creating UIs, modifying existing UIs, implementing designs, and reviewing screenshots or code. Deliver product interfaces that are **clean, professional, credible, and useful**.
+本 Skill 适用于从零生成 UI、修改已有 UI、依据设计稿实现、审核截图或代码。产出**简洁、专业、可信、内容有用**的产品界面。
 
-**Priority when rules conflict:**
+**规则冲突时的优先级：**
 
-1. Accessibility and essential business feedback (errors, risks, required states). Never traded for aesthetics or brevity.
-2. Explicit user requirements.
-3. The existing project's design system: grid, tokens, components, icons, brand.
-4. The defaults in this Skill.
+1. 无障碍与必要的业务反馈（错误、风险、必需状态）。不得为美观或简洁让步。
+2. 用户的明确要求。
+3. 项目既有设计体系：网格、Token、组件、图标、品牌。
+4. 本 Skill 的默认规范。
 
-Any deviation from this Skill needs a genuine business reason, not taste.
+任何偏离本 Skill 的做法都须有实际业务依据，而非个人偏好。
 
-**Four hard gates. Every delivery passes all of them:**
+**四项硬门禁，每次交付必须全部通过：**
 
-1. **Grid gate:** Every screen is laid out on a modular grid (§2). Every region and component occupies a rectangle of whole modules; nothing overflows its field except the exceptions in §2.4.
-2. **Copy gate:** Every visible string serves a product purpose: orientation, data, action, status, or required business content. Requirements, prompts, design commentary, filler, fabricated data, and debug text never appear in the UI (§3).
-3. **Icon gate:** Never use Emoji, emoji-style glyphs, or Unicode dingbats (`✓ ✕ ★ ➜`) as UI icons. Use the project's icon set or one established library. Emoji in real user content is preserved (§4.2).
-4. **Color gate:** Neutral grayscale by default. Brand colors only when required by the user or project guidelines; semantic colors only for real status, never decoration (§4.1).
-
----
-
-## 1. Workflow
-
-1. **Inspect the project.** Identify the tech stack, existing screens, real data, navigation, layout system, tokens, component and icon libraries, fonts, themes, and interaction conventions. Stable existing standards override this Skill's defaults.
-2. **Sort the request.** Split instructions into `functional requirements`, `visual rules`, `interaction constraints`, `explicitly requested visible text`, and `real business data`. Only the last two may be rendered.
-3. **Build the content inventory** (internal, never on the page): `page name → navigation → fields → actions → states (loading, empty, error, success) → essential help`. Any text outside this inventory and real data needs a clear reason or is removed.
-4. **Plan the grid** (§2.6): choose `m×n` from the container size, map top-level fields, then assign components to fields.
-5. **Implement** with existing components or an established platform system (Radix, shadcn/ui, Ant Design, Fluent, Material, native Apple components). Do not reimplement accessible menus, dialogs, focus traps, or selectors. Cover every state, keyboard and touch input, resizing, scrolling, and dark mode when enabled.
-6. **Review** the rendered result against §7 and report verification results accurately.
-
-> Design reasoning, the grid plan, color rationale, and component choices belong in the response or design documentation, never in the product UI.
+1. **网格门禁：** 所有界面基于模块化网格布局（§2）。每个区域和组件占据由整数模块组成的长方形区块；除 §2.4 的例外外，任何元素不得超出所属区块。
+2. **文案门禁：** 每段可见文字都承担产品功能：定位、数据、操作、状态或必要业务内容。需求、提示词、设计说明、填充废话、虚构数据和调试文字绝不出现在 UI 中（§3）。
+3. **图标门禁：** 禁止使用 Emoji、Emoji 风格字符或 Unicode 符号（`✓ ✕ ★ ➜`）充当 UI 图标。使用项目图标库或一套成熟图标库。真实用户内容中的 Emoji 保留（§4.2）。
+4. **色彩门禁：** 默认中性黑白灰。品牌色仅在用户或项目规范要求时使用；语义色仅表达真实状态，不作装饰（§4.1）。
 
 ---
 
-## 2. Modular Grid
+## 1. 工作流程
 
-Every screen is built on a **modular grid**: the layout area is divided into `m` columns × `n` rows separated by gutters. One cell is a **module**, the smallest layout unit. All layout regions, components, and control groups are placed on whole modules.
+1. **检查项目。** 识别技术栈、现有页面、真实数据、导航、布局体系、Token、组件库和图标库、字体、主题与交互约定。稳定的既有规范优先于本 Skill 的默认值。
+2. **拆分需求。** 将指令拆为 `功能需求`、`视觉规则`、`交互约束`、`明确要求展示的文字`、`真实业务数据`。只有后两类可以渲染到界面。
+3. **建立内容清单**（内部使用，绝不放到页面）：`页面名称 → 导航 → 字段 → 操作 → 状态（加载、空、错误、成功）→ 必要帮助`。清单和真实数据之外的文字须有明确理由，否则删除。
+4. **规划网格**（§2.6）：按容器尺寸确定 `m×n`，划分顶层区块，再把组件分配到区块。
+5. **实现。** 使用现有组件或对应平台的成熟体系（Radix、shadcn/ui、Ant Design、Fluent、Material、Apple 原生组件）。不要重复实现可访问菜单、对话框、焦点陷阱和选择器。覆盖全部状态、键盘与触控、缩放、滚动，以及启用时的暗色模式。
+6. **审查。** 按 §7 检查实际渲染结果，如实报告验证结果。
 
-### 2.1 Anatomy
+> 设计推理、网格方案、选色理由和组件选择只写在回复或设计文档中，绝不出现在产品 UI 中。
 
-| Term | Definition |
+---
+
+## 2. 模块化网格
+
+所有界面都建立在**模块化网格**上：把布局区域划分为 `m` 列 × `n` 行，列与行之间以槽宽分隔。一个格子即一个**模块**，是最小布局单位。所有布局区域、组件和控件组都放置在由整数个模块组成的位置上。
+
+### 2.1 基本概念
+
+| 术语 | 定义 |
 | --- | --- |
-| Layout area | Container size minus outer margins and safe areas |
-| Module | One column × one row; the smallest layout unit |
-| Gutter | Fixed gap between columns and between rows; never holds content |
-| Field | A rectangle of `a×b` whole modules, including the gutters inside it. Every region and component occupies exactly one field |
-| Row unit | Minimum module height, a multiple of 8 |
+| 布局区域 | 容器尺寸减去外边距和安全区 |
+| 模块 | 一列 × 一行，最小布局单位 |
+| 槽宽（Gutter） | 列与列、行与行之间的固定间隔，不放置内容 |
+| 区块（Field） | 由 `a×b` 个完整模块组成的长方形，包含其内部的槽宽。每个区域和组件恰好占据一个区块 |
+| 行单位 | 模块的最小高度，为 8 的倍数 |
 
-### 2.2 Choosing m and n
+### 2.2 确定 m 与 n
 
-Columns are chosen from the **available container width**, not the device type:
+列数依据**容器实际可用宽度**确定，而不是设备类型：
 
-| Container width | Columns `m` | Outer margin | Gutter (dense) |
+| 容器宽度 | 列数 `m` | 外边距 | 槽宽（高密度） |
 | --- | --- | --- | --- |
-| < 600 | 4 | 16 | 16 (12) |
-| 600–839 | 8 | 24 | 24 (16) |
-| ≥ 840 | 12 | 32 | 24 (16) |
-| ≥ 840, data-dense (dashboards, admin tables, editors) | 24 | 24 | 16 |
+| < 600 | 4 | 16 | 16（12） |
+| 600–839 | 8 | 24 | 24（16） |
+| ≥ 840 | 12 | 32 | 24（16） |
+| ≥ 840，高密度（仪表盘、后台表格、编辑器） | 24 | 24 | 16 |
 
-- Use only 4, 8, 12, or 24 columns. They split evenly into halves and quarters (12 and 24 also into thirds and sixths), so fields nest and remap cleanly across breakpoints. Choose the smallest count that expresses every split the screen needs; 12 is the default for wide containers, not a requirement.
-- On very wide containers, cap the layout area (typically 1200–1440) and let margins absorb the rest. Workspace apps may instead give extra width to the primary flexible region. Do not stretch modules indefinitely.
-- **Row unit:** 48 or 56 by default, 40 in dense desktop UIs. On touch devices keep it ≥ 48 so a one-row field always fits a minimum touch target. Row gap equals the column gutter, or 8 in dense UIs.
-- **Fixed-frame screens** (single-viewport apps, desktop windows, dashboards, kiosks, TV): `n = floor((available height + gap) / (row unit + gap))`; rows share the height evenly. This typically yields about 12 rows on common desktop and phone viewports.
-- **Scrolling screens:** `n` is unbounded; rows repeat at the row unit.
-- **Existing projects:** If the project already uses a consistent grid (such as Bootstrap 12 or Ant Design 24 columns), keep it and apply the field, nesting, and overflow rules on top. Do not re-grid an existing product unless asked.
+- 列数只用 4、8、12、24。它们都能均分为二分之一和四分之一（12 与 24 还能分为三分之一和六分之一），区块可以干净地嵌套并在断点间换算。选择能表达当前界面所需全部切分的最小列数；12 是宽容器的默认值，而非强制。
+- 超宽容器限制布局区域最大宽度（通常 1200–1440），多余宽度由外边距吸收；工作区类应用也可把多余宽度分给主要的弹性区域。不要无限拉伸模块。
+- **行单位：** 默认 48 或 56，高密度桌面界面可用 40。触控设备保持 ≥ 48，确保单行区块总能容纳最小触控目标。行间距等于列槽宽，高密度界面可用 8。
+- **固定画幅界面**（单屏应用、桌面窗口、仪表盘、自助终端、电视）：`n = floor((可用高度 + 间距) / (行单位 + 间距))`，各行均分高度。常见桌面和手机视口通常得到约 12 行。
+- **滚动界面：** `n` 不设上限，按行单位重复。
+- **既有项目：** 项目已有统一网格（如 Bootstrap 12 列、Ant Design 24 列）时沿用，并在其上执行区块、嵌套和超框规则。未经要求不要为既有产品重建网格。
 
-### 2.3 Placement Rules
+### 2.3 摆放规则
 
-1. **Rectangles on grid lines.** Every field's edges sit on column and row lines. No partial modules and no L-shapes; compose irregular areas from several rectangles.
-2. **Top-down.** First divide the screen into top-level fields (navigation, sidebar, main, inspector, footer), then place components within each field.
-3. **Nesting.** A field may contain a sub-grid. Prefer inheriting the parent's column lines (CSS `subgrid` or equivalent); otherwise divide the field into equal sub-modules whose count evenly divides its span. Sub-gutters are ≤ the parent gutter. Keep at most two nested levels below the page grid; deeper content uses Flex/Stack with spacing tokens.
-4. **Panes.** Resizable or fixed-width panes (sidebars, split views, inspectors) sit on page-grid lines at their default size. Each pane is its own container and derives its internal grid from its own width.
-5. **Content inside a field** is inset by padding from the spacing scale and given an explicit alignment (start, center, end, or stretch). Controls use standard heights (32 dense, 40 default, 48 touch) that fit within one row unit and are centered vertically in their field. Sibling items of the same type share field size and alignment.
-6. **Flow content** (long text, lists, tables, chat, feeds) gets a column span and grows with its content; the next field starts on the next row line. In fixed-frame screens, flow content that exceeds its field scrolls inside the field.
-7. **Leave fields empty** rather than filling them with decorative cards, extra headings, or text. The grid organizes existing information; it never creates content.
+1. **长方形且落在网格线上。** 每个区块的边缘都落在列线和行线上。不允许半个模块或 L 形区块；不规则区域由多个长方形组合而成。
+2. **自顶向下。** 先把屏幕划分为顶层区块（导航、侧栏、主内容、检查器、页脚），再在各区块内放置组件。
+3. **嵌套。** 区块内部可以再建子网格。优先继承父级列线（CSS `subgrid` 或等效机制）；否则把区块均分为子模块，子模块数须能整除其跨度。子槽宽 ≤ 父槽宽。页面网格之下最多嵌套两层，更深的内容使用 Flex/Stack 与间距 Token。
+4. **窗格。** 可调整或固定宽度的窗格（侧栏、分屏、检查器）在默认尺寸下落在页面网格线上。每个窗格是独立容器，按自身宽度确定内部网格。
+5. **区块内的内容**按间距体系设置内边距，并明确对齐方式（起始、居中、末端或拉伸）。控件使用标准高度（高密度 32、默认 40、触控 48），不超过一个行单位，并在区块内垂直居中。同类兄弟元素使用相同的区块尺寸和对齐方式。
+6. **流式内容**（长文本、列表、表格、聊天、信息流）分配列跨度，高度随内容增长，下一个区块从下一条行线开始。固定画幅界面中，超出区块的流式内容在区块内部滚动。
+7. **宁可留空**，也不用装饰卡片、额外标题或文字填满区块。网格只组织已有信息，不制造内容。
 
-### 2.4 No Overflow by Default
+### 2.4 默认禁止超框
 
-An element's visible box stays inside its field. Content that does not fit wraps, truncates with access to the full value, scrolls inside the field, or receives a larger field; it never spills over the field edge or into gutters. Fields must tolerate translated strings 30–40% longer and enlarged system fonts.
+元素的可见边界必须留在所属区块内。放不下的内容换行、截断并可查看完整值、在区块内滚动或分配更大的区块，不得溢出区块边缘或侵入槽宽。区块须容纳长 30–40% 的翻译文本和放大的系统字体。
 
-Allowed exceptions:
+允许的例外：
 
-- Brand and art assets (logo, illustration, hero image) that intentionally break the grid as art direction.
-- Full-bleed backgrounds and media extending to the container or viewport edge; content on top of them stays on the grid.
-- Out-of-flow layers anchored to a trigger: menus, popovers, tooltips, and toasts. Dialogs and drawers take their width as a column span of the page grid.
-- Shadows, focus rings, and selection outlines.
+- 作为艺术表现有意打破网格的品牌与美术素材（Logo、插画、头图）。
+- 延伸到容器或视口边缘的满版背景与媒体（出血）；其上的内容仍对齐网格。
+- 锚定于触发元素的脱离文档流图层：菜单、Popover、Tooltip、Toast。对话框和抽屉的宽度取页面网格的列跨度。
+- 阴影、焦点环和选中描边。
 
-### 2.5 Responsive Remapping
+### 2.5 响应式换算
 
-- When `m` changes, remap spans proportionally (12 → 8 → 4: span 12/6/3 → 8/4/2 → 4/4/2). Thirds on 12 columns become halves or full width on 8 columns.
-- Regions that no longer fit collapse (sidebar → drawer, inspector → sheet, table → list) instead of shrinking below a usable width.
-- Use media queries for page-level breakpoints and container queries (or platform equivalents) for panes, split views, and embedded containers.
-- Native platforms apply the same model in platform units (pt/dp/epx) with native layout containers, respecting safe areas and platform layout margins.
+- `m` 变化时按比例换算跨度（12 → 8 → 4：跨 12/6/3 → 8/4/2 → 4/4/2）。12 列中的三分之一在 8 列中改为二分之一或整行。
+- 放不下的区域改为折叠形态（侧栏 → 抽屉、检查器 → 底部面板、表格 → 列表），而不是压缩到不可用的宽度。
+- 页面级断点使用媒体查询；窗格、分屏和嵌入容器使用容器查询或平台等效机制。
+- 原生平台以平台单位（pt/dp/epx）和原生布局容器套用同一模型，并遵守安全区与平台布局边距。
 
-### 2.6 Grid Plan and Implementation
+### 2.6 网格方案与实现
 
-Before implementing, state the grid plan in the response: `m×n`, margin, gutter, row unit, and the field map of top-level regions, such as `nav: col 1–12 × row 1; sidebar: col 1–3 × row 2–12; main: col 4–12 × row 2–12`.
+实现前在回复中给出网格方案：`m×n`、外边距、槽宽、行单位，以及顶层区块分布，例如 `nav: col 1–12 × row 1; sidebar: col 1–3 × row 2–12; main: col 4–12 × row 2–12`。
 
-Minimal web reference (prefer the project's existing layout system when available):
+Web 最小实现参考（项目已有布局体系时优先复用）：
 
 ```css
 :root {
@@ -129,7 +129,7 @@ Minimal web reference (prefer the project's existing layout system when availabl
   margin-inline: auto;
   padding-inline: var(--grid-margin);
 }
-/* --grid-rows is set per breakpoint or computed from the viewport height in script. */
+/* --grid-rows 按断点设定，或由脚本根据视口高度计算。 */
 .page-grid--fixed {
   height: 100dvh;
   padding-block: var(--grid-margin);
@@ -141,112 +141,112 @@ Minimal web reference (prefer the project's existing layout system when availabl
 
 ---
 
-## 3. Visible Copy
+## 3. 可见文案
 
-### 3.1 Three Information Types
+### 3.1 三类信息
 
-| Information type | Example | Allowed in UI? |
+| 信息类别 | 示例 | 能否进入 UI |
 | --- | --- | --- |
-| User **design/development instructions** | “Use a 12×12 grid,” “Use minimal grayscale styling,” “Implement file synchronization” | **Never displayed**; implementation requirements only |
-| **Explicitly requested UI content** | “Show ‘My Devices’ as the page title,” “Label the button ‘Connect Device’” | **Displayed as requested** |
-| **Real product data and required states** | File names, device names, connection status, form labels, errors, and recovery actions | **Displayed as the task needs** |
+| 用户的**设计/开发指令** | “按 12×12 网格排版”“使用黑白极简风格”“实现文件同步” | **绝不显示**；仅作为实现要求 |
+| 用户**明确指定的界面内容** | “页面标题显示‘我的设备’”“按钮写‘连接设备’” | **按要求显示** |
+| **真实产品数据与必需状态** | 文件名、设备名、连接状态、表单标签、错误及恢复操作 | **按任务需要显示** |
 
-Requirement descriptions, system prompts, feature lists, tech stacks, layout rules, development plans, and response explanations never enter the DOM, native views, or mockups, even when they appear in the user prompt, unless the user **explicitly requests them as UI copy**.
+需求描述、系统提示词、功能列表、技术栈、布局规则、开发计划和回答说明绝不进入 DOM、原生视图或视觉稿；即使它们出现在用户提示词中，也只有在用户**明确要求作为页面文案**时才显示。
 
-### 3.2 Allowed Copy
+### 3.2 允许的文案
 
-- **Orientation:** Page names, menu labels, breadcrumbs, and necessary section headings.
-- **Actions:** Specific button verbs, control labels, options, and keyboard shortcuts.
-- **Business information:** Real user content, fields, quantities, units, dates and times, and data descriptions.
-- **Status and recovery:** Loading, completion, empty states, failure reasons, retry, and undo.
-- **Essential guidance:** High-risk confirmations, privacy and permission explanations, critical help for complex tasks, and accessibility text.
+- **定位：** 页面名称、菜单名称、面包屑、必要的分组标题。
+- **操作：** 具体的按钮动词、控件标签、选项与快捷键。
+- **业务信息：** 用户真实内容、字段、数量、单位、日期时间、数据说明。
+- **状态与恢复：** 加载、完成、空状态、失败原因、重试与撤销。
+- **必要说明：** 高风险确认、隐私与权限解释、复杂任务的关键帮助、可访问文本。
 
-If position, heading, icon, or interaction already conveys the meaning, do not add a sentence repeating it. When there is too much text, reorganize or disclose progressively instead of shrinking it.
+位置、标题、图标或交互已能表达含义时，不再加一句重复说明。文字过多时重组信息或分层披露，而不是缩小字号。
 
-### 3.3 Prohibited Copy
+### 3.3 禁止的文案
 
-- **Design self-description:** `Clean modern interface`, `Built on a 12-column grid`, `Carefully crafted interactions`.
-- **AI self-reference:** `As requested`, `I have implemented this for you`, `Here is the feature showcase`.
-- **Restated requirements:** Turning `Multi-device networking, pluggable capabilities, LAN-first, cloud backup...` into a homepage paragraph, unless a product introduction page was requested.
-- **Fabricated claims and numbers:** `300% productivity improvement`, `Over 100,000 users`, `99.99% uptime` without real evidence; invented users, testimonials, partners, or statistics.
-- **Development language:** `TODO`, `Placeholder`, `Demo`, `Mock Data`, `API not connected yet`, `Coming soon`. Show the real state or hide unavailable features.
-- **Decorative filler:** `Unlock endless possibilities`, `All-in-one intelligent management`, `Welcome to the future`, second-line subtitles that add nothing.
-- **Redundant labels:** Explaining what each card or button does, an eyebrow above every heading, naming structural regions “Feature Area.”
-- **Decorative tags:** `01 / 02 / 03`, `PRO`, `NEW`, `BETA`, unless they are real numbering, states, or tiers.
+- **设计自述：** `简洁现代的界面`、`基于 12 列网格构建`、`精心打造的交互体验`。
+- **AI 自述：** `根据你的要求`、`我已为你实现`、`以下是功能展示`。
+- **需求复述：** 把 `支持多设备组网、能力插件化、局域网优先、云端备份……` 写成首页大段说明（明确要求做产品介绍页时除外）。
+- **虚构承诺和数字：** 无真实依据的 `效率提升 300%`、`超过 10 万用户`、`99.99% 可用`；编造的用户、评价、合作伙伴或统计。
+- **开发用语：** `TODO`、`Placeholder`、`Demo`、`Mock Data`、`API 尚未接入`、`敬请期待`。显示真实状态或隐藏不可用功能。
+- **装饰性废话：** `开启无限可能`、`一站式智能管理`、`欢迎来到未来`、没有信息量的第二行副标题。
+- **冗余标签：** 逐一解释每个卡片或按钮的用途、每个标题上方加眉题、把结构区块命名为“功能区域”。
+- **装饰性标记：** `01 / 02 / 03`、`PRO`、`NEW`、`BETA`，除非是真实编号、状态或等级。
 
-Source comments, debug strings, and developer metadata stay in source and never become visible. Remove framework demo pages and boilerplate.
+源码注释、调试字符串和开发者元信息只留在源码中，绝不可见。清理框架自带的演示页和样板内容。
 
-### 3.4 Writing Rules
+### 3.4 写作规则
 
-- Use one term per concept across the product (`Devices`, `Files`, `Connections`, `Settings`) and one capitalization style.
-- Navigation and buttons use short phrases. Buttons name the action and its object: `Copy to This Device`, `Delete File`, `Retry`. Avoid vague labels such as `Get Started`, `Learn More`, or `OK` when a specific verb exists.
-- An empty state is a title, at most one line of reason or help, and one action. No motivational filler or oversized illustration.
-- Errors state what happened and what to do: `Couldn't connect to NAS-01. Make sure it is on the same network, then retry.` Never drop risk or error details for brevity.
-- Prototype sample data lives only in a clearly separated development/preview data layer and is never presented as production data.
-- If content is insufficient, use real empty states, skeletons, or a minimal functional structure. Do not add sections, marketing copy, or cards to fill space.
+- 同一概念全产品只用一个术语（`设备`、`文件`、`连接`、`设置`）。
+- 导航和按钮用短语。按钮写明动作和对象：`复制到本机`、`删除文件`、`重试`。有具体动词时，避免 `立即体验`、`了解更多`、`确定` 等笼统文案。
+- 空状态由一个标题、至多一行原因或帮助、一个操作组成。不用鸡汤文案和超大插画。
+- 错误提示说明发生了什么、该怎么做：`无法连接 NAS-01，请确认它与本机在同一网络后重试`。不为简洁省略风险或错误细节。
+- 原型示例数据只放在明确隔离的开发/预览数据层，绝不冒充生产数据。
+- 内容不足时使用真实空状态、骨架屏或最小功能结构。不要新增区块、营销文案或卡片来填充空间。
 
-### 3.5 Final Text Audit
+### 3.5 最终文字审查
 
-Before delivery, check every text node, button, placeholder, pseudo-element `content`, `title`, tooltip, empty state, and conditional branch in the **rendered UI**:
+交付前在**渲染界面**中检查每个文本节点、按钮、占位文本、伪元素 `content`、`title`、Tooltip、空状态与条件分支：
 
-1. Copied or paraphrased from the task instructions? Remove unless explicitly requested for display.
-2. Design commentary, promotion, or filler? Remove.
-3. Fabricated data, unsupported claims, or demo placeholders? Replace with real data or a real empty state.
-4. Would removing it hurt task completion, error recovery, or accessibility? Restore only the shortest correct version.
+1. 是否复制或改写自任务指令？删除，除非用户明确要求显示。
+2. 是否是设计说明、宣传或填充文字？删除。
+3. 是否有虚构数据、无依据的承诺或演示占位？替换为真实数据或真实空状态。
+4. 删除后是否影响完成任务、错误恢复或无障碍？只恢复最简正确版本。
 
-> Example: For “Build a minimalist grayscale file manager with Copy to This Device, using a 12×12 grid,” the page may show `Files`, `Devices`, and `Copy to This Device`. It must not show `Minimalist Grayscale File Manager`, `12×12 Grid Design`, or `This system uses a modern layout`.
+> 示例：要求“做一个黑白极简的文件管理器，支持复制到本机，采用 12×12 网格”。页面可以有 `文件`、`设备`、`复制到本机`；不得出现 `黑白极简文件管理器`、`12×12 网格设计`、`本系统采用现代化布局`。
 
 ---
 
-## 4. Visual System
+## 4. 视觉体系
 
-### 4.1 Color
+### 4.1 色彩
 
-Use these starter values only when the project has no theme and the user has not specified brand colors. Components reference semantic tokens, never raw values.
+仅当项目没有主题且用户未指定品牌色时，使用以下起始值。组件引用语义 Token，不直接使用原始色值。
 
-| Token | Light | Dark |
+| Token | 亮色 | 暗色 |
 | --- | --- | --- |
-| `canvas` page background | `#F7F8FA` | `#15171A` |
-| `surface` panel | `#FFFFFF` | `#1E2125` |
-| `surface-muted` secondary area | `#F0F2F4` | `#262A2F` |
-| `text` primary text | `#1B1D21` | `#ECEEF1` |
-| `text-secondary` secondary text | `#555B63` | `#B5BBC3` |
-| `border` decorative divider | `#DFE2E6` | `#363C43` |
-| `border-strong` input and control boundary | `#7A818A` | `#757C85` |
-| `primary` primary action | `#26292E` | `#E9EBEE` |
-| `on-primary` primary action text | `#F8F9FA` | `#1B1D21` |
-| `focus` focus ring | `#1B1D21` | `#ECEEF1` |
+| `canvas` 页面底色 | `#F7F8FA` | `#15171A` |
+| `surface` 面板 | `#FFFFFF` | `#1E2125` |
+| `surface-muted` 次级区域 | `#F0F2F4` | `#262A2F` |
+| `text` 主要文字 | `#1B1D21` | `#ECEEF1` |
+| `text-secondary` 次要文字 | `#555B63` | `#B5BBC3` |
+| `border` 装饰分隔线 | `#DFE2E6` | `#363C43` |
+| `border-strong` 输入框与控件边界 | `#7A818A` | `#757C85` |
+| `primary` 主要操作 | `#26292E` | `#E9EBEE` |
+| `on-primary` 主操作文字 | `#F8F9FA` | `#1B1D21` |
+| `focus` 焦点环 | `#1B1D21` | `#ECEEF1` |
 | `danger` | `#B42318` | `#F97066` |
 | `success` | `#067647` | `#47CD89` |
 | `warning` | `#B54708` | `#FDB022` |
 
-- `border` is for dividers only. Boundaries that identify a control (inputs, checkboxes, unselected toggles) use `border-strong` to meet 3:1 non-text contrast.
-- Avoid large areas of pure `#000000`, and pure `#FFFFFF` as the only background; white card surfaces are fine. Use only as many colors as function requires.
-- Emphasize the primary action through light-dark contrast; secondary actions use text or low-contrast surfaces. One primary action per view region.
-- Status colors only for real meaning and always paired with text or an icon. Do not flood whole cards with saturated status backgrounds.
-- Charts default to grayscale steps, line styles, textures, and direct labels. Add restrained, accessible accent colors only when distinction is otherwise insufficient. Never encode data by color alone.
-- No blue-purple gradients, colorful glassmorphism, neon outlines, glows, gradient headings, or decorative light spots unless explicitly requested or required by the brand.
+- `border` 只用于分隔线。标识控件的边界（输入框、复选框、未选中的开关）使用 `border-strong`，满足 3:1 非文本对比度。
+- 避免大面积纯黑 `#000000`，也不以纯白 `#FFFFFF` 作为唯一背景；白色卡面可以使用。颜色数量以功能需要为准。
+- 主操作通过明暗反差强调；次要操作用文字或低对比表面。每个视图区域只有一个主操作。
+- 状态色只表达真实含义，并始终配合文字或图标。不把整张卡片染成高饱和状态色。
+- 图表默认使用灰阶、线型、纹理和直接标签；区分度不足时才加入克制且可访问的辅助色。不能只靠颜色编码数据。
+- 除非用户明确要求或品牌需要，禁止蓝紫渐变、彩色玻璃拟态、霓虹描边、光晕、渐变标题和装饰光斑。
 
-### 4.2 Icons
+### 4.2 图标
 
-- **Source priority:** project icon library → native platform icons → one established library (Lucide or Heroicons on the web). Never mix libraries.
-- Icons match their meaning (`search`, `settings`, `folder`). When no suitable icon exists, use a text-only button.
-- Keep optical size, stroke weight, corner style, and alignment consistent at each level. Sizes `16 / 20 / 24`; use the library's default stroke. Do not mix filled, outline, colorful, and 3D styles on one screen.
-- Icons inherit text color; only status icons use semantic colors. Logos use real licensed assets.
-- Icon-only buttons need an accessible name (`aria-label` on the web) and a tooltip on desktop; decorative icons are hidden from assistive technology. Add a visible label when the icon alone is ambiguous.
-- Never use Unicode private-use characters, broken icon-font glyphs, or system Emoji fallback. When icon resources are missing, use text and add an established icon dependency.
+- **来源优先级：** 项目图标库 → 平台原生图标 → 一套成熟图标库（Web 用 Lucide 或 Heroicons）。不要混用多个库。
+- 图标语义准确（`search`、`settings`、`folder`）。没有合适图标时使用纯文字按钮。
+- 同一层级统一光学尺寸、线宽、圆角风格和对齐。尺寸 `16 / 20 / 24`；使用库的默认线宽。同屏不混用填充、描边、彩色和 3D 风格。
+- 图标继承文字颜色；只有状态图标使用语义色。Logo 使用真实授权素材。
+- 纯图标按钮须有可访问名称（Web 用 `aria-label`），桌面端提供 Tooltip；装饰图标对辅助技术隐藏。仅靠图标会产生歧义时加可见标签。
+- 禁止使用 Unicode 私用区字符、图标字体乱码或系统 Emoji 回退。缺少图标资源时用文字，并引入成熟的图标依赖。
 
-### 4.3 Typography
+### 4.3 字体排版
 
-- Prefer system or existing project fonts. No decorative display font without a brand reason.
-- Starter scale: `12 / 14 / 16 / 20 / 24 / 32` with line heights `16 / 20 / 24 / 28 / 32 / 40`, keeping text on the 4-point rhythm. Use at most four levels per screen (title, section, body, meta), differentiated by size, weight, and spacing.
-- Body text is 14 in dense desktop tools and 16 elsewhere; nothing below 12. On mobile web, inputs use ≥ 16 to prevent automatic zoom.
-- CJK body text uses a line height of about `1.5–1.7`. Long-form text is limited to about 60–80 Latin characters or 30–40 CJK characters per line.
-- Numeric columns and changing numbers use `tabular-nums`. Truncate file names in the middle so the extension stays visible, with a way to see the full name.
+- 优先使用系统字体或项目已有字体。没有品牌理由不使用装饰性标题字体。
+- 起始字号 `12 / 14 / 16 / 20 / 24 / 32`，对应行高 `16 / 20 / 24 / 28 / 32 / 40`，使文字保持 4 点节奏。每屏最多四级（标题、分组、正文、辅助），通过字号、字重和间距区分。
+- 高密度桌面工具正文 14，其他场景 16；不小于 12。移动端 Web 输入框字号 ≥ 16，避免自动缩放。
+- 中文正文行高约 `1.5–1.7`。长文每行约 30–40 个汉字或 60–80 个拉丁字符。
+- 数值列和变化的数字使用 `tabular-nums`。文件名从中间截断以保留扩展名，并提供查看完整名称的方式。
 
-### 4.4 Tokens, Spacing, and Shape
+### 4.4 Token、间距与形状
 
-Reuse project tokens first. New projects define at least:
+优先复用项目 Token。新项目至少定义：
 
 ```text
 colors:  canvas / surface / surface-muted / text / text-secondary / border / border-strong
@@ -260,114 +260,114 @@ layout:  columns / row-unit / margin / gutter / max-width
 icons:   library / size / stroke
 ```
 
-- Grid margins and gutters come from the spacing scale. Padding inside fields uses the same scale.
-- One radius per component type. Nested rounded shapes stay visually concentric: outer radius ≈ inner radius + spacing.
-- Shadows belong to floating layers (menus, dialogs, toasts), not to every card or button. Separate in-flow content with background steps, whitespace, or thin dividers instead of nested bordered cards.
-- Removing borders never removes control boundaries or a visible `:focus-visible` indicator.
-- In dark mode, recheck tonal steps, contrast, and type weight instead of inverting mechanically.
+- 网格外边距和槽宽取自间距体系，区块内边距也使用同一体系。
+- 每种组件只用一种圆角。嵌套圆角保持视觉同心：外半径 ≈ 内半径 + 间距。
+- 阴影只用于浮层（菜单、对话框、Toast），不加在每张卡片或每个按钮上。文档流内的内容用背景色阶、留白或细分隔线区分，而不是层层带边框的卡片。
+- 去掉边框时不得去掉控件边界和可见的 `:focus-visible` 指示。
+- 暗色模式重新核对色阶、对比度和字重，不机械反色。
 
-### 4.5 Hierarchy and Density
+### 4.5 层次与密度
 
-- Identify the screen's primary task and primary action; one visual focal point is usually enough. Let real content set density.
-- Dense admin interfaces, file managers, and developer tools may stay compact; quality does not require generous whitespace everywhere.
-- Format similar information consistently. Not every section needs a heading, description, divider, shadow, and card.
-- Avoid the template pattern “pill label + oversized headline + explanatory subtitle + three feature cards.”
-- Fewer components for less content. Never explain empty space with copy.
+- 明确当前界面的主任务和主操作；通常一个视觉焦点足够。信息密度由真实内容决定。
+- 高密度后台、文件管理器和开发者工具可以保持紧凑；品质不等于处处大留白。
+- 同类信息格式一致。不是每个区域都需要标题、描述、分隔线、阴影和卡片。
+- 避免“胶囊标签 + 超大标题 + 解释性副标题 + 三张功能卡片”的模板。
+- 内容越少，组件越少。不用文字解释空白。
 
 ---
 
-## 5. Components and Interaction
+## 5. 组件与交互
 
-| Purpose | Component | Key checks |
+| 目的 | 组件 | 关键检查 |
 | --- | --- | --- |
-| Select a field value | Select / Combobox / Radio | Selected value visible; search for long lists |
-| Run one of several actions | Dropdown Menu | Distinct from value selection; destructive items separated |
-| Immediate toggle | Switch | Takes effect at once; accessible name |
-| Select multiple items | Checkbox | Label is part of the click target |
-| Short decision | Dialog | Focus trapped and restored; Escape and Cancel work |
-| Long or complex editing | Drawer / full page | No accidental close that loses input |
-| Lightweight feedback | Toast | Does not cover actions; errors stay accessible after it hides |
-| Destructive action | Confirmation or undo | Label names the consequence (`Delete 3 Files`) |
-| Supplementary information | Tooltip | Keyboard-reachable; never the only place for essential information |
+| 选择字段值 | Select / Combobox / Radio | 选中值可见；长列表可搜索 |
+| 执行多个动作之一 | Dropdown Menu | 与值选择区分；危险项单独分组 |
+| 即时开关 | Switch | 立即生效；有可访问名称 |
+| 多项选择 | Checkbox | 标签属于点击区域 |
+| 简短决策 | Dialog | 焦点锁定并在关闭后恢复；Esc 与取消可用 |
+| 长内容或复杂编辑 | Drawer / 独立页面 | 不会误关闭而丢失输入 |
+| 轻量反馈 | Toast | 不遮挡操作；隐藏后错误仍可查看 |
+| 危险操作 | 确认或撤销 | 文案写明后果（`删除 3 个文件`） |
+| 补充信息 | Tooltip | 键盘可达；不是必要信息的唯一载体 |
 
-- **States:** Cover applicable `default`, `hover`, `focus`, `pressed`, `selected`, `disabled`, `loading`, `empty`, and `error`. Never hide functionality behind hover only.
-- **Forms:** Every field has a visible label; a placeholder is not a label. Use correct input types and `autocomplete`. Validate on blur or submit, show the error next to the field with how to fix it, keep the user's input, and move focus to the first error. Mark required or optional fields consistently.
-- **Loading:** Skeletons mirror the final field layout to prevent layout shift. Disable or show progress on submitting actions to prevent duplicates.
-- **IME:** Check `isComposing` and composition events before submitting on Enter so CJK candidate selection never sends.
-- **Scrolling:** Streamed or incremental content auto-follows only when the user is near the bottom; pause on manual upward scroll and offer a return-to-bottom control.
-- **Dragging:** Use pointer capture or an established library; provide minimum sizes, a keyboard alternative, and cancellation. No unrequested snap-to-close thresholds.
-- **Motion:** `100–300ms` transitions for feedback and spatial change. No default staggered entrances, bouncing, or scroll-driven effects. Respect reduced-motion settings.
-
----
-
-## 6. Platforms and Accessibility
-
-- **Web:** Semantic HTML; buttons act, links navigate. Sticky headers and footers must not cover focused elements or critical content. No horizontal overflow at any width.
-- **Desktop:** Efficient workspaces, keyboard navigation, shortcuts, context menus, multiple panes, resizable layouts, and persisted layout preferences. Do not force mobile card patterns onto desktop software.
-- **Tablet:** Portrait and landscape, touch, external keyboard, and split screen; secondary navigation may collapse.
-- **Mobile:** Safe areas, on-screen keyboard avoidance, primary actions within thumb reach, no tiny overlays or deeply nested cards.
-- **Target size:** Web ≥ 24×24 CSS px (WCAG 2.5.8), 44 preferred for touch; iOS ≥ 44pt; Android ≥ 48dp.
-- **Contrast (WCAG 2.2 AA):** Text ≥ 4.5:1, large text ≥ 3:1; control boundaries, focus indicators, and meaningful icons ≥ 3:1 against adjacent colors.
-- **Always:** Visible focus, full keyboard access, real form labels, accessible names, error recovery, no state conveyed by color alone, support for long text, localization, and system font enlargement, and respect for reduced motion.
+- **状态：** 覆盖适用的 `default`、`hover`、`focus`、`pressed`、`selected`、`disabled`、`loading`、`empty`、`error`。功能不能只藏在 hover 中。
+- **表单：** 每个字段有可见标签；占位文本不是标签。使用正确的输入类型和 `autocomplete`。在失焦或提交时校验，错误显示在字段旁并说明修正方法，保留用户输入，焦点移到第一个错误。必填或选填标记保持一致。
+- **加载：** 骨架屏与最终区块布局一致，避免布局跳动。提交中的操作禁用或显示进度，防止重复提交。
+- **输入法：** 回车提交前检查 `isComposing` 和组合输入事件，避免中文选字时误发送。
+- **滚动：** 流式或增量内容仅在用户接近底部时自动跟随；用户主动上滑时暂停，并提供回到底部的入口。
+- **拖拽：** 使用指针捕获或成熟库；提供最小尺寸、键盘替代操作和取消方式。不要未经要求设置拖到阈值自动关闭。
+- **动效：** 反馈和空间变化使用 `100–300ms` 过渡。不默认使用逐个入场、弹跳或滚动驱动效果。尊重减少动态效果设置。
 
 ---
 
-## 7. Pre-Delivery Review
+## 6. 平台与无障碍
 
-Review the **running UI, screenshots, and final visible content**, not source code alone. Validate representative widths for each column count the screen supports.
-
-### P0: Do Not Deliver
-
-- [ ] AI-added Emoji or dingbats used as icons, illustrations, or decoration (genuine user content excepted).
-- [ ] Rendered prompts, restated requirements, design or technical explanations, or internal developer information.
-- [ ] Fabricated statistics, customers, testimonials, credentials, or unsupported promises.
-- [ ] Broken primary interactions, missing critical content, severe accessibility barriers, or exposed private data.
-
-### P1: Must Fix
-
-- [ ] Grid violations: column count not from 4/8/12/24 for the container width, fields off grid lines, elements overflowing their field without an allowed exception, or flow content clipped to fit fixed rows.
-- [ ] Unrequested gradients, neon, colorful icons, decorative accent colors, or arbitrary color coding.
-- [ ] Unnecessary copy: eyebrows, repeated subtitles, card explanations, placeholder text.
-- [ ] Mixed icon libraries, fallback glyphs, or misaligned icons.
-- [ ] Missing states, placeholder-as-label, inaccessible dialogs, invisible focus, contrast below §6, undersized touch targets, or layout overflow.
-
-### P2: Polish
-
-- [ ] Stacked borders, shadows on in-flow content, nested cards, or extra labels.
-- [ ] Too many type levels, poor line length, shifting numbers, or file names losing extensions.
-- [ ] Excessive motion, scroll hijacking, or unclear dark-mode hierarchy.
-
-**Procedure:**
-
-1. **Layout:** Overlay the grid (browser grid inspector or a temporary overlay that is never shipped) at each width class. Confirm field edges sit on grid lines, nothing overflows, and long text, scrolling, and empty states hold. Remove regions added only to fill the grid.
-2. **Text:** Collect the final visible text and audit it per §3.5.
-3. **Icons:** Check navigation, buttons, states, and empty states; search new strings for Emoji and inconsistent icon sources.
-4. **Color:** For every non-neutral color in themes, CSS, and inline styles, confirm it is a brand color, a real semantic color, or explicitly requested; otherwise remove it. Check contrast.
-5. **Behavior:** Test primary actions, keyboard, touch, loading and failure, dark mode if enabled, reduced motion, and accessible names.
-
-If the UI cannot be run or captured, perform a static review and list what was not verified. Never claim visual acceptance without verification.
+- **Web：** 语义化 HTML；按钮执行动作，链接负责导航。固定头尾不得遮挡获得焦点的元素或关键内容。任何宽度下都无水平溢出。
+- **桌面客户端：** 高效工作区、键盘导航、快捷键、右键菜单、多窗格、可调整布局并持久化布局偏好。不把手机卡片模式强加给桌面软件。
+- **平板：** 横竖屏、触控、外接键盘和分屏；次级导航可折叠。
+- **手机：** 安全区、软键盘避让、主操作在拇指可及范围内，避免细小浮层和多层嵌套卡片。
+- **触控目标：** Web ≥ 24×24 CSS px（WCAG 2.5.8），触控场景推荐 44；iOS ≥ 44pt；Android ≥ 48dp。
+- **对比度（WCAG 2.2 AA）：** 文字 ≥ 4.5:1，大字 ≥ 3:1；控件边界、焦点指示和有含义的图标与相邻颜色 ≥ 3:1。
+- **始终满足：** 可见焦点、完整键盘操作、真实表单标签、可访问名称、错误恢复、不只靠颜色表达状态，支持长文本、本地化和系统字体放大，尊重减少动态效果设置。
 
 ---
 
-## 8. Output by Task Type
+## 7. 交付前审查
 
-- **Generate UI:** Real content and primary flows first, following §0–§7. After implementation, tell the user where changes were made, the grid plan, key technical decisions, and actual verification results.
-- **Refactor UI:** Preserve existing business copy, real data, core interactions, and brand identity. Remove redundant content, inappropriate colors, and wrong icons only with clear evidence. Align to the existing grid; introduce this Skill's grid only for new screens or when asked.
-- **Review UI:** Report the most important issues as `location/evidence → severity → specific fix → verification method`. No unsupported “premium feel” scores; never write review notes onto the page.
-- **Explicit requests for strong branding, colorful illustration, marketing copy, or Emoji features:** Honor them within their stated scope and keep consistency, restraint, and accessibility elsewhere.
+检查**运行中的界面、截图和最终可见内容**，而不只是源码。对界面支持的每种列数各取代表宽度验收。
 
-## References
+### P0：不得交付
 
-The principles below were selected, reorganized, and integrated rather than copied verbatim:
+- [ ] AI 添加的 Emoji 或符号被用作图标、插画或装饰（真实用户内容除外）。
+- [ ] 渲染了提示词、需求复述、设计或技术说明、内部开发信息。
+- [ ] 虚构的统计、客户、评价、资质或无依据的承诺。
+- [ ] 核心交互不可用、关键内容缺失、严重无障碍障碍或隐私数据泄露。
 
-- Josef Müller-Brockmann, *Grid Systems in Graphic Design*: Modular grids, fields, and gutters.
-- Material Design window size classes: Width breakpoints and 4/8/12-column layouts. https://m3.material.io/foundations/layout/applying-layout/window-size-classes
-- Ant Design Grid: 24-column grid for data-dense interfaces. https://ant.design/components/grid
-- Anthropic `frontend-design`: Purposeful UI content, avoidance of template layouts, and restrained motion. https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md
-- `ui-ux-pro-max-skill`: Consistent icon style, SVG instead of Emoji, and accessibility review. https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
-- Vercel `web-interface-guidelines`: Icon-button labels, forms, focus, overflow, and performance. https://github.com/vercel-labs/web-interface-guidelines
-- SuperPlane `ui-copy`: Task-focused copy and actionable button labels. https://github.com/superplanehq/superplane/blob/main/.agents/skills/ui-copy/SKILL.md
-- `design-taste`: Avoidance of repetitive cards, exaggerated gradients, and AI template patterns. https://github.com/madebymustafa/design-taste
-- WCAG 2.2: https://www.w3.org/TR/WCAG22/
+### P1：必须修复
 
-The grid parameters, grayscale palette, and the bans on AI-added Emoji and redundant copy are conventions of this Skill.
+- [ ] 网格违规：列数不符合容器宽度对应的 4/8/12/24、区块未落在网格线上、元素在非例外情况下超出区块，或为固定行数裁剪流式内容。
+- [ ] 未经要求的渐变、霓虹色、彩色图标、装饰性强调色或随意的颜色编码。
+- [ ] 多余文案：眉题、重复副标题、卡片说明、占位文字。
+- [ ] 混用图标库、回退字符或图标错位。
+- [ ] 缺少状态、用占位文本代替标签、对话框不可访问、焦点不可见、对比度低于 §6、触控目标过小或布局溢出。
+
+### P2：细节打磨
+
+- [ ] 叠加边框、文档流内容使用阴影、卡片嵌套或多余标签。
+- [ ] 字级过多、行长不当、数字跳动或文件名丢失扩展名。
+- [ ] 动效过多、滚动劫持或暗色模式层次不清。
+
+**审查步骤：**
+
+1. **布局：** 在各宽度档位叠加网格（浏览器网格检查器或不随产品发布的临时叠层）。确认区块边缘落在网格线上、无超框，长文本、滚动和空状态表现正常。删除仅为填满网格而添加的区域。
+2. **文字：** 收集最终可见文字，按 §3.5 审查。
+3. **图标：** 检查导航、按钮、状态和空状态；搜索新增字符串中的 Emoji 和不一致的图标来源。
+4. **颜色：** 对主题、CSS 和内联样式中的每个非中性色，确认它是品牌色、真实语义色或用户明确要求，否则删除。检查对比度。
+5. **行为：** 实测核心操作、键盘、触控、加载与失败、暗色模式（如启用）、减少动态效果和可访问名称。
+
+无法运行或截图时，执行静态审查并列出未验证项。未经验证不得声称视觉验收通过。
+
+---
+
+## 8. 不同任务的输出
+
+- **生成 UI：** 先处理真实内容和主流程，遵守 §0–§7。完成后告知用户改动位置、网格方案、关键技术决策和实际验证结果。
+- **重构 UI：** 保留既有业务文案、真实数据、核心交互和品牌特征。只在证据充分时清理冗余内容、不当颜色和错误图标。对齐既有网格；仅对新页面或在用户要求时引入本 Skill 的网格。
+- **审查 UI：** 按 `位置/证据 → 严重级别 → 具体修复 → 验证方式` 报告最重要的问题。不给无依据的“高级感”评分，不把审查说明写到页面上。
+- **用户明确要求鲜明品牌、多彩插画、营销文案或 Emoji 功能：** 在其范围内执行，其余部分保持一致、克制和可访问。
+
+## 参考来源
+
+以下原则经过筛选、重组后融入本 Skill，未直接照搬：
+
+- Josef Müller-Brockmann《平面设计中的网格系统》：模块化网格、区块与槽宽。
+- Material Design 窗口尺寸类别：宽度断点与 4/8/12 列布局。https://m3.material.io/foundations/layout/applying-layout/window-size-classes
+- Ant Design Grid：高密度界面的 24 列栅格。https://ant.design/components/grid
+- Anthropic `frontend-design`：内容有实际用途、避免模板化布局、克制动效。https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md
+- `ui-ux-pro-max-skill`：图标风格统一、SVG 代替 Emoji、无障碍审查。https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+- Vercel `web-interface-guidelines`：图标按钮标签、表单、焦点、溢出与性能。https://github.com/vercel-labs/web-interface-guidelines
+- SuperPlane `ui-copy`：任务导向文案与可执行的按钮标签。https://github.com/superplanehq/superplane/blob/main/.agents/skills/ui-copy/SKILL.md
+- `design-taste`：避免重复卡片、夸张渐变和 AI 模板模式。https://github.com/madebymustafa/design-taste
+- WCAG 2.2：https://www.w3.org/TR/WCAG22/
+
+网格参数、黑白灰配色以及禁止 AI 添加 Emoji 和冗余文案，是本 Skill 的约定。
